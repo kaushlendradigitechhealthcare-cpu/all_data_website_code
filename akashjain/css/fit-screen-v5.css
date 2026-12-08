@@ -1,0 +1,322 @@
+/* FIT-SCREEN v5 - inner pages redesigned like the home page (slim title band, one section per screen). Desktop >= 992px. */
+@media (min-width: 992px) {
+:root:has(.nc-about) { --ink:#082F2E !important; --teal:#0E7C74 !important; --mint:#D8F0EA !important; --paper:#F3F8F7 !important; --sun:#F5B83D !important; --vp:clamp(12px,3vh,34px) !important; --g:clamp(10px,1.8vh,22px) !important; --side:clamp(24px,4.4vw,72px) !important; --band: clamp(60px,11vh,104px) !important; --first: calc(100vh - 44px - var(--hdr) - var(--band)) !important; }
+body:has(.nc-about) .wow { visibility: visible !important; }
+
+/* =============== page header: slim band, title left / path right =============== */
+body:not(#fit):not(#fit):has(.nc-about) .page-header { height: var(--band) !important; min-height: 0 !important; padding: 0 !important; margin: 0 !important; background: var(--ink) !important; background-image: none !important; display: flex !important; align-items: center !important; position: relative !important; overflow: hidden !important; }
+body:not(#fit):not(#fit):has(.nc-about) .page-header::before { display: none !important; }
+body:not(#fit):not(#fit):has(.nc-about) .page-header::after { content: "" !important; position: absolute !important; right: 5% !important; top: -70% !important; width: calc(var(--band) * 2.6) !important; height: calc(var(--band) * 2.6) !important; background: var(--teal) !important; clip-path: url(#bean2) !important; opacity: .5 !important; pointer-events: none !important; }
+body:not(#fit):not(#fit):has(.nc-about) .page-header > .container { max-width: 1560px !important; width: 100% !important; padding: 0 var(--side) !important; position: relative !important; z-index: 2 !important; }
+body:not(#fit):not(#fit):has(.nc-about) .page-header .row, body:not(#fit):not(#fit):has(.nc-about) .page-header .row > [class*="col-"] { margin: 0 !important; padding: 0 !important; max-width: none !important; width: 100% !important; flex: none !important; }
+body:not(#fit):not(#fit):has(.nc-about) .page-header-box { display: flex !important; align-items: center !important; justify-content: space-between !important; text-align: left !important; gap: 20px !important; }
+body:not(#fit):not(#fit):has(.nc-about) .page-header-box h1 { font-family: 'Bricolage Grotesque', sans-serif !important; font-weight: 700 !important; letter-spacing: -.025em !important; line-height: 1.05 !important; font-size: clamp(24px,5.2vh,44px) !important; color: #fff !important; margin: 0 !important; text-align: left !important; }
+body:not(#fit):not(#fit):has(.nc-about) .page-header-box h1 span { color: inherit !important; }
+body:not(#fit):not(#fit):has(.nc-about) .page-header-box .breadcrumb { margin: 0 !important; padding: 0 !important; background: none !important; justify-content: flex-end !important; }
+body:not(#fit):not(#fit):has(.nc-about) .page-header-box .breadcrumb-item, body:not(#fit):not(#fit):has(.nc-about) .page-header-box .breadcrumb-item a, body:not(#fit):not(#fit):has(.nc-about) .page-header-box .breadcrumb-item.active { color: rgba(255,255,255,.78) !important; font-size: 14px !important; }
+body:not(#fit):not(#fit):has(.nc-about) .page-header-box .breadcrumb-item + .breadcrumb-item::before { color: var(--sun) !important; }
+
+/* =============== listing pages: grid that exactly fills the screen =============== */
+body:not(#fit):not(#fit):has(.nc-about) .page-services, body:not(#fit):not(#fit):has(.nc-about) .page-blog, body:not(#fit):not(#fit):has(.nc-about) .page-testimonials, body:not(#fit):not(#fit):has(.nc-about) .page-gallery, body:not(#fit):not(#fit):has(.nc-about) .page-video-gallery { padding: 0 !important; margin: 0 !important; background: var(--paper) !important; --rows: 3 !important; }
+body:not(#fit):not(#fit):has(.nc-about) .page-blog { --rows: 1 !important; background: #fff !important; }
+body:not(#fit):not(#fit):has(.nc-about) .page-video-gallery { --rows: 2 !important; }
+body:not(#fit):not(#fit):has(.nc-about) .page-testimonials { --rows: 2 !important; background: var(--mint) !important; }
+body:not(#fit):not(#fit):has(.nc-about) .page-services > .container, body:not(#fit):not(#fit):has(.nc-about) .page-blog > .container, body:not(#fit):not(#fit):has(.nc-about) .page-testimonials > .container, body:not(#fit):not(#fit):has(.nc-about) .page-gallery > .container, body:not(#fit):not(#fit):has(.nc-about) .page-video-gallery > .container { max-width: 1560px !important; width: 100% !important; padding: 0 var(--side) !important; }
+body:not(#fit):not(#fit):has(.nc-about) .page-services .row, body:not(#fit):not(#fit):has(.nc-about) .page-blog .row, body:not(#fit):not(#fit):has(.nc-about) .page-testimonials .row, body:not(#fit):not(#fit):has(.nc-about) .page-gallery .row, body:not(#fit):not(#fit):has(.nc-about) .page-video-gallery .row { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: var(--g) !important; margin: 0 !important; padding: var(--vp) 0 !important; grid-auto-rows: max(96px, calc((var(--first) - 2 * var(--vp) - (var(--rows) - 1) * var(--g)) / var(--rows))) !important; }
+body:not(#fit):not(#fit):has(.nc-about) .page-services .row > [class*="col-"], body:not(#fit):not(#fit):has(.nc-about) .page-blog .row > [class*="col-"], body:not(#fit):not(#fit):has(.nc-about) .page-testimonials .row > [class*="col-"], body:not(#fit):not(#fit):has(.nc-about) .page-gallery .row > [class*="col-"], body:not(#fit):not(#fit):has(.nc-about) .page-video-gallery .row > [class*="col-"] { padding: 0 !important; margin: 0 !important; width: auto !important; max-width: none !important; flex: none !important; min-width: 0 !important; min-height: 0 !important; height: 100% !important; }
+body:not(#fit):not(#fit):has(.nc-about) .page-gallery .row > .col-12, body:not(#fit):not(#fit):has(.nc-about) .page-video-gallery .row > .col-12, body:not(#fit):not(#fit):has(.nc-about) .page-services .row > .col-12, body:not(#fit):not(#fit):has(.nc-about) .page-blog .row > .col-12, body:not(#fit):not(#fit):has(.nc-about) .page-testimonials .row > .col-12 { grid-column: 1 / -1 !important; }
+
+/* services */
+body:not(#fit):not(#fit):has(.nc-about) .page-services .service-item, body:not(#fit):not(#fit):has(.nc-about) .page-services .service-item.has-bg { position: relative !important; height: 100% !important; margin: 0 !important; padding: 0 !important; border: 0 !important; border-radius: clamp(16px,2.8vh,26px) !important; box-shadow: none !important; overflow: hidden !important; background-size: cover !important; background-position: center !important; background-repeat: no-repeat !important; display: block !important; transform: none !important; background-color: #0d4a48 !important; }
+body:not(#fit):not(#fit):has(.nc-about) .page-services .service-item::before { content: "" !important; position: absolute !important; inset: 0 !important; background: linear-gradient(to top, rgba(8,47,46,.9) 0%, rgba(8,47,46,.3) 55%, rgba(8,47,46,.04) 100%) !important; opacity: 1 !important; width: auto !important; height: auto !important; transform: none !important; z-index: 1 !important; }
+body:not(#fit):not(#fit):has(.nc-about) .page-services .service-item::after { display: none !important; }
+body:not(#fit):not(#fit):has(.nc-about) .page-services .service-item-header { position: absolute !important; left: 0 !important; right: 0 !important; bottom: 0 !important; z-index: 2 !important; display: flex !important; align-items: flex-end !important; justify-content: space-between !important; gap: 12px !important; padding: clamp(12px,2.4vh,24px) clamp(14px,1.6vw,26px) !important; margin: 0 !important; }
+body:not(#fit):not(#fit):has(.nc-about) .page-services .service-item-tag ul { list-style: none !important; margin: 0 !important; padding: 0 !important; }
+body:not(#fit):not(#fit):has(.nc-about) .page-services .service-item-tag li, body:not(#fit):not(#fit):has(.nc-about) .page-services .service-item-tag li a { background: none !important; border: 0 !important; padding: 0 !important; color: #fff !important; font-family: 'Bricolage Grotesque', sans-serif !important; font-weight: 650 !important; font-size: clamp(14px,2.7vh,22px) !important; line-height: 1.18 !important; text-transform: none !important; letter-spacing: -.01em !important; }
+body:not(#fit):not(#fit):has(.nc-about) .page-services .service-item-btn a { width: clamp(32px,5vh,44px) !important; height: clamp(32px,5vh,44px) !important; border-radius: 50% !important; background: var(--sun) !important; display: inline-flex !important; align-items: center !important; justify-content: center !important; flex: none !important; }
+body:not(#fit):not(#fit):has(.nc-about) .page-services .service-item-btn img { width: 45% !important; filter: brightness(0) saturate(100%) !important; }
+body:not(#fit):not(#fit):has(.nc-about) .page-services .service-item-body { display: none !important; }
+body:not(#fit):not(#fit):has(.nc-about) .page-services .service-item:hover .service-item-btn a { background: #fff !important; }
+
+/* blog */
+body:not(#fit):not(#fit):has(.nc-about) .page-blog .post-item { height: 100% !important; margin: 0 !important; background: none !important; border: 0 !important; box-shadow: none !important; border-radius: 0 !important; display: flex !important; flex-direction: column !important; gap: clamp(8px,1.8vh,16px) !important; transform: none !important; overflow: visible !important; }
+body:not(#fit):not(#fit):has(.nc-about) .page-blog .post-item::after, body:not(#fit):not(#fit):has(.nc-about) .page-blog .post-item::before { display: none !important; }
+body:not(#fit):not(#fit):has(.nc-about) .page-blog .post-featured-image { position: relative !important; flex: 1 1 auto !important; min-height: 0 !important; margin: 0 !important; border-radius: clamp(18px,3vh,28px) !important; overflow: hidden !important; }
+body:not(#fit):not(#fit):has(.nc-about) .page-blog .post-featured-image a, body:not(#fit):not(#fit):has(.nc-about) .page-blog .post-featured-image figure { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; margin: 0 !important; display: block !important; }
+body:not(#fit):not(#fit):has(.nc-about) .page-blog .post-featured-image img { width: 100% !important; height: 100% !important; object-fit: cover !important; aspect-ratio: auto !important; transition: transform .6s ease !important; }
+body:not(#fit):not(#fit):has(.nc-about) .page-blog .post-item:hover .post-featured-image img { transform: scale(1.04) !important; }
+body:not(#fit):not(#fit):has(.nc-about) .page-blog .post-item-body { padding: 0 4px !important; display: flex !important; align-items: center !important; justify-content: space-between !important; gap: 14px !important; flex: none !important; border: 0 !important; background: none !important; }
+body:not(#fit):not(#fit):has(.nc-about) .page-blog .post-item-content h2 { font-family: 'Bricolage Grotesque', sans-serif !important; font-weight: 650 !important; font-size: clamp(15px,2.8vh,23px) !important; line-height: 1.22 !important; letter-spacing: -.01em !important; margin: 0 !important; }
+body:not(#fit):not(#fit):has(.nc-about) .page-blog .post-item-content a { color: var(--ink) !important; }
+
+/* testimonials */
+body:not(#fit):not(#fit):has(.nc-about) .page-testimonials .testimonial-item { height: 100% !important; margin: 0 !important; background: #fff !important; border: 0 !important; border-radius: clamp(18px,3vh,28px) !important; box-shadow: 0 16px 40px rgba(8,47,46,.10) !important; padding: clamp(14px,2.8vh,28px) !important; display: flex !important; flex-direction: column !important; justify-content: space-between !important; gap: 8px !important; overflow: hidden !important; }
+body:not(#fit):not(#fit):has(.nc-about) .page-testimonials .testimonial-item-rating i { color: var(--sun) !important; font-size: clamp(12px,2vh,16px) !important; }
+body:not(#fit):not(#fit):has(.nc-about) .page-testimonials .testimonial-item-body { display: flex !important; flex-direction: column !important; justify-content: space-between !important; gap: 8px !important; min-height: 0 !important; flex: 1 1 auto !important; }
+body:not(#fit):not(#fit):has(.nc-about) .page-testimonials .testimonial-item-content { flex: 1 1 0 !important; min-height: 0 !important; overflow: hidden !important; }
+body:not(#fit):not(#fit):has(.nc-about) .page-testimonials .testimonial-item-content p { font-size: clamp(12.5px,2.1vh,16px) !important; line-height: 1.55 !important; color: #29403f !important; margin: 0 !important; display: -webkit-box !important; -webkit-line-clamp: 5 !important; -webkit-box-orient: vertical !important; overflow: hidden !important; }
+body:not(#fit):not(#fit):has(.nc-about) .page-testimonials .testimonial-item-author h2 { font-family: 'Bricolage Grotesque', sans-serif !important; font-size: clamp(15px,2.6vh,20px) !important; font-weight: 650 !important; color: var(--ink) !important; margin: 0 !important; letter-spacing: -.01em !important; }
+body:not(#fit):not(#fit):has(.nc-about) .page-testimonials .testimonial-item-author p { font-size: 13px !important; color: #5b7473 !important; margin: 2px 0 0 !important; }
+
+/* galleries */
+body:not(#fit):not(#fit):has(.nc-about) .page-gallery .photo-gallery, body:not(#fit):not(#fit):has(.nc-about) .page-gallery .photo-gallery a, body:not(#fit):not(#fit):has(.nc-about) .page-gallery .photo-gallery figure, body:not(#fit):not(#fit):has(.nc-about) .page-video-gallery .video-gallery-image, body:not(#fit):not(#fit):has(.nc-about) .page-video-gallery .video-gallery-image a, body:not(#fit):not(#fit):has(.nc-about) .page-video-gallery .video-gallery-image figure { height: 100% !important; width: 100% !important; margin: 0 !important; border-radius: clamp(16px,2.8vh,26px) !important; overflow: hidden !important; display: block !important; position: relative !important; }
+body:not(#fit):not(#fit):has(.nc-about) .page-gallery .photo-gallery img, body:not(#fit):not(#fit):has(.nc-about) .page-video-gallery .video-gallery-image img { width: 100% !important; height: 100% !important; object-fit: cover !important; aspect-ratio: auto !important; display: block !important; transition: transform .6s ease !important; }
+body:not(#fit):not(#fit):has(.nc-about) .page-gallery .photo-gallery:hover img, body:not(#fit):not(#fit):has(.nc-about) .page-video-gallery .video-gallery-image:hover img { transform: scale(1.05) !important; }
+
+@media (min-width: 992px) and (min-height: 860px) { body:not(#fit):not(#fit):has(.nc-about) .page-testimonials .testimonial-item-content p { -webkit-line-clamp: 8 !important; } }
+@media (min-width: 992px) and (max-height: 640px) { body:not(#fit):not(#fit):has(.nc-about) .page-testimonials .testimonial-item-content p { -webkit-line-clamp: 3 !important; } body:not(#fit):not(#fit):has(.nc-about) .page-testimonials .testimonial-item-rating { display: none !important; } }
+/* =============== CONTACT =============== */
+body:not(#fit):not(#fit):has(.nc-about) .page-contact-us { min-height: var(--first) !important; padding: var(--vp) 0 !important; margin: 0 !important; background: var(--paper) !important; display: flex !important; align-items: center !important; }
+body:not(#fit):not(#fit):has(.nc-about) .page-contact-us > .container { max-width: 1560px !important; width: 100% !important; padding: 0 var(--side) !important; }
+body:not(#fit):not(#fit):has(.nc-about) .page-contact-us .row, body:not(#fit):not(#fit):has(.nc-about) .page-contact-us .row > [class*="col-"] { margin: 0 !important; padding: 0 !important; max-width: none !important; width: 100% !important; }
+body:not(#fit):not(#fit):has(.nc-about) .contact-us-box { display: grid !important; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr) !important; gap: 0 !important; margin: 0 !important; padding: 0 !important; background: #fff !important; border: 0 !important; border-radius: clamp(20px,3.4vh,32px) !important; overflow: hidden !important; box-shadow: 0 20px 50px rgba(8,47,46,.10) !important; }
+body:not(#fit):not(#fit):has(.nc-about) .contact-us-content-box { background: var(--ink) !important; color: #fff !important; padding: clamp(18px,4vh,44px) clamp(20px,2.6vw,44px) !important; width: auto !important; max-width: none !important; margin: 0 !important; display: flex !important; flex-direction: column !important; justify-content: space-between !important; gap: clamp(8px,2vh,22px) !important; position: relative !important; overflow: hidden !important; }
+body:not(#fit):not(#fit):has(.nc-about) .contact-us-content-box::after { content: "" !important; position: absolute !important; right: -18% !important; bottom: -14% !important; width: 70% !important; aspect-ratio: 1 !important; background: var(--teal) !important; clip-path: url(#bean) !important; opacity: .35 !important; pointer-events: none !important; }
+body:not(#fit):not(#fit):has(.nc-about) .contact-us-body, body:not(#fit):not(#fit):has(.nc-about) .contact-us-social-icons { position: relative !important; z-index: 2 !important; }
+body:not(#fit):not(#fit):has(.nc-about) .contact-us-body-title h2 { font-family: 'Bricolage Grotesque', sans-serif !important; font-size: clamp(20px,3.8vh,32px) !important; font-weight: 700 !important; line-height: 1.12 !important; letter-spacing: -.02em !important; color: #fff !important; margin: 0 0 clamp(8px,1.6vh,16px) !important; }
+body:not(#fit):not(#fit):has(.nc-about) .contact-us-body .btn-default { margin-bottom: clamp(8px,2vh,22px) !important; }
+body:not(#fit):not(#fit):has(.nc-about) .contact-info-item-list { display: grid !important; gap: clamp(8px,1.8vh,18px) !important; margin: 0 !important; }
+body:not(#fit):not(#fit):has(.nc-about) .contact-info-item { display: flex !important; gap: 12px !important; align-items: flex-start !important; background: none !important; border: 0 !important; padding: 0 !important; margin: 0 !important; }
+body:not(#fit):not(#fit):has(.nc-about) .contact-info-item .icon-box { width: clamp(30px,5vh,42px) !important; height: clamp(30px,5vh,42px) !important; border-radius: 50% !important; background: var(--sun) !important; flex: none !important; display: flex !important; align-items: center !important; justify-content: center !important; margin: 0 !important; }
+body:not(#fit):not(#fit):has(.nc-about) .contact-info-item .icon-box img { max-width: 50% !important; filter: brightness(0) !important; }
+body:not(#fit):not(#fit):has(.nc-about) .contact-info-item-content h3 { font-size: 13px !important; font-weight: 600 !important; color: var(--sun) !important; margin: 0 0 2px !important; text-transform: none !important; }
+body:not(#fit):not(#fit):has(.nc-about) .contact-info-item-content p { color: #d8ece8 !important; font-size: clamp(12.5px,2vh,15px) !important; line-height: 1.45 !important; margin: 0 !important; }
+body:not(#fit):not(#fit):has(.nc-about) .contact-us-social-icons h3 { color: #fff !important; font-size: 14px !important; margin: 0 0 8px !important; }
+body:not(#fit):not(#fit):has(.nc-about) .contact-us-social-icons ul { display: flex !important; gap: 8px !important; margin: 0 !important; padding: 0 !important; list-style: none !important; }
+body:not(#fit):not(#fit):has(.nc-about) .contact-us-social-icons li a { background: rgba(255,255,255,.12) !important; color: #fff !important; width: 36px !important; height: 36px !important; }
+body:not(#fit):not(#fit):has(.nc-about) .contact-us-form { padding: clamp(18px,4vh,44px) clamp(20px,3vw,52px) !important; width: auto !important; max-width: none !important; margin: 0 !important; background: #fff !important; display: flex !important; flex-direction: column !important; justify-content: center !important; }
+body:not(#fit):not(#fit):has(.nc-about) .contact-us-form .section-title { margin: 0 0 clamp(8px,1.8vh,18px) !important; }
+body:not(#fit):not(#fit):has(.nc-about) .contact-us-form .section-title h2 { font-family: 'Bricolage Grotesque', sans-serif !important; font-size: clamp(20px,4.2vh,36px) !important; font-weight: 700 !important; letter-spacing: -.02em !important; line-height: 1.1 !important; color: var(--ink) !important; margin: 0 !important; }
+body:not(#fit):not(#fit):has(.nc-about) .contact-us-form .section-title p { font-size: clamp(12.5px,2vh,15px) !important; margin: 6px 0 0 !important; color: #46605f !important; }
+body:not(#fit):not(#fit):has(.nc-about) .contact-us-form .section-sub-title { display: none !important; }
+body:not(#fit):not(#fit):has(.nc-about) .contact-form .form-group { margin-bottom: clamp(6px,1.6vh,16px) !important; }
+body:not(#fit):not(#fit):has(.nc-about) .contact-form .form-group.mb-4 { margin-bottom: clamp(6px,1.6vh,16px) !important; }
+body:not(#fit):not(#fit):has(.nc-about) .contact-form label { font-size: 13px !important; font-weight: 600 !important; color: var(--ink) !important; margin-bottom: 4px !important; }
+body:not(#fit):not(#fit):has(.nc-about) .contact-form .form-control { height: clamp(36px,5.8vh,50px) !important; border-radius: 12px !important; border: 1.5px solid #d3e2df !important; background: #f7fbfa !important; font-size: 14px !important; padding: 6px 14px !important; box-shadow: none !important; }
+body:not(#fit):not(#fit):has(.nc-about) .contact-form textarea.form-control { height: clamp(56px,13vh,120px) !important; }
+body:not(#fit):not(#fit):has(.nc-about) .contact-form .form-control:focus { border-color: var(--teal) !important; background: #fff !important; }
+body:not(#fit):not(#fit):has(.nc-about) .google-map { height: var(--avail) !important; min-height: var(--avail) !important; max-height: var(--avail) !important; padding: 0 !important; margin: 0 !important; position: relative !important; overflow: hidden !important; display: block !important; background: var(--mint) !important; }
+body:not(#fit):not(#fit):has(.nc-about) .google-map > .container { max-width: none !important; width: 100% !important; padding: 0 !important; margin: 0 !important; height: 100% !important; }
+body:not(#fit):not(#fit):has(.nc-about) .google-map .row, body:not(#fit):not(#fit):has(.nc-about) .google-map .row > [class*="col-"] { margin: 0 !important; padding: 0 !important; max-width: none !important; width: 100% !important; height: 100% !important; }
+body:not(#fit):not(#fit):has(.nc-about) .google-map .section-title { position: absolute !important; left: var(--side) !important; top: var(--vp) !important; z-index: 4 !important; background: #fff !important; border-radius: 22px !important; padding: clamp(12px,2.4vh,22px) clamp(16px,2vw,28px) !important; box-shadow: 0 14px 36px rgba(8,47,46,.18) !important; margin: 0 !important; max-width: 420px !important; }
+body:not(#fit):not(#fit):has(.nc-about) .google-map .section-title h2 { font-family: 'Bricolage Grotesque', sans-serif !important; font-size: clamp(20px,3.8vh,32px) !important; font-weight: 700 !important; letter-spacing: -.02em !important; color: var(--ink) !important; margin: 0 !important; line-height: 1.1 !important; }
+body:not(#fit):not(#fit):has(.nc-about) .google-map .section-title .section-sub-title { display: none !important; }
+body:not(#fit):not(#fit):has(.nc-about) .google-map-iframe, body:not(#fit):not(#fit):has(.nc-about) .google-map-iframe iframe { height: 100% !important; width: 100% !important; margin: 0 !important; border-radius: 0 !important; display: block !important; filter: saturate(.9) !important; }
+body:not(#fit):not(#fit):has(.nc-about) .google-map-iframe { position: absolute !important; inset: 0 !important; }
+
+/* =============== FAQ page: one category = one screen =============== */
+body:not(#fit):not(#fit):has(.nc-about) .page-faqs { padding: 0 !important; margin: 0 !important; background: var(--paper) !important; }
+body:not(#fit):not(#fit):has(.nc-about) .page-faqs > .container { max-width: none !important; width: 100% !important; padding: 0 !important; }
+body:not(#fit):not(#fit):has(.nc-about) .page-faqs .row, body:not(#fit):not(#fit):has(.nc-about) .page-faqs .row > [class*="col-"] { display: block !important; margin: 0 !important; padding: 0 !important; max-width: none !important; width: 100% !important; flex: none !important; }
+body:not(#fit):not(#fit):has(.nc-about) .page-faqs .row > .col-lg-4 { display: none !important; }
+body:not(#fit):not(#fit):has(.nc-about) .page-faqs-category { display: block !important; margin: 0 !important; padding: 0 !important; }
+body:not(#fit):not(#fit):has(.nc-about) .page-single-faqs { min-height: var(--avail) !important; margin: 0 !important; padding: var(--vp) var(--side) !important; display: grid !important; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr) !important; gap: clamp(24px,5vw,92px) !important; align-items: center !important; box-sizing: border-box !important; }
+body:not(#fit):not(#fit):has(.nc-about) .page-single-faqs:first-child { min-height: var(--first) !important; }
+body:not(#fit):not(#fit):has(.nc-about) .page-single-faqs:nth-child(odd) { background: var(--paper) !important; }
+body:not(#fit):not(#fit):has(.nc-about) .page-single-faqs:nth-child(even) { background: var(--mint) !important; }
+body:not(#fit):not(#fit):has(.nc-about) .page-single-faqs .section-title { margin: 0 !important; }
+body:not(#fit):not(#fit):has(.nc-about) .page-single-faqs .section-title h2 { font-family: 'Bricolage Grotesque', sans-serif !important; font-weight: 700 !important; letter-spacing: -.025em !important; line-height: 1.04 !important; font-size: clamp(28px,7vh,60px) !important; color: var(--ink) !important; margin: 0 !important; }
+body:not(#fit):not(#fit):has(.nc-about) .page-single-faqs .section-title h2 span { color: inherit !important; }
+body:not(#fit):not(#fit):has(.nc-about) .page-single-faqs .faq-accordion { margin: 0 !important; }
+body:not(#fit):not(#fit):has(.nc-about) .page-single-faqs .accordion-item { background: none !important; border: 0 !important; border-top: 1.5px solid rgba(8,47,46,.18) !important; border-radius: 0 !important; box-shadow: none !important; margin: 0 !important; }
+body:not(#fit):not(#fit):has(.nc-about) .page-single-faqs .accordion-item:last-child { border-bottom: 1.5px solid rgba(8,47,46,.18) !important; }
+body:not(#fit):not(#fit):has(.nc-about) .page-single-faqs .accordion-header .accordion-button { background: none !important; color: var(--ink) !important; box-shadow: none !important; font-family: 'Bricolage Grotesque', sans-serif !important; font-weight: 600 !important; font-size: clamp(14px,2.6vh,19px) !important; padding: clamp(9px,2vh,18px) 56px clamp(9px,2vh,18px) 0 !important; min-height: 0 !important; }
+body:not(#fit):not(#fit):has(.nc-about) .page-single-faqs .accordion-button:not(.collapsed) { color: var(--teal) !important; }
+body:not(#fit):not(#fit):has(.nc-about) .page-single-faqs .accordion-button::after { top: 50% !important; right: 0 !important; margin-top: -14px !important; transform: none !important; background-color: var(--sun) !important; }
+body:not(#fit):not(#fit):has(.nc-about) .page-single-faqs .accordion-body { padding: 0 56px clamp(10px,2vh,18px) 0 !important; color: #35504f !important; font-size: clamp(13px,2.15vh,16px) !important; line-height: 1.55 !important; background: none !important; }
+body:not(#fit):not(#fit):has(.nc-about) .page-single-faqs .accordion-body p { margin: 0 !important; }
+
+/* =============== ABOUT =============== */
+body:not(#fit):not(#fit):has(.nc-about) .about-us.nc-about { height: var(--first) !important; min-height: var(--first) !important; max-height: none !important; padding: 0 !important; margin: 0 !important; background: var(--paper) !important; display: flex !important; align-items: center !important; overflow: hidden !important; }
+body:not(#fit):not(#fit):has(.nc-about) .nc-about > .container { max-width: 1560px !important; width: 100% !important; padding: var(--vp) var(--side) !important; height: 100% !important; box-sizing: border-box !important; display: flex !important; align-items: center !important; }
+body:not(#fit):not(#fit):has(.nc-about) .nc-about .nc-about-row { display: grid !important; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr) !important; gap: clamp(24px,5vw,90px) !important; align-items: center !important; margin: 0 !important; width: 100% !important; height: 100% !important; flex-wrap: nowrap !important; }
+body:not(#fit):not(#fit):has(.nc-about) .nc-about .nc-about-row > [class*="col-"] { padding: 0 !important; max-width: none !important; width: auto !important; flex: none !important; min-width: 0 !important; height: 100% !important; display: flex !important; flex-direction: column !important; justify-content: center !important; }
+body:not(#fit):not(#fit):has(.nc-about) .nc-portrait { position: relative !important; height: min(100%, calc(var(--first) - 2 * var(--vp))) !important; aspect-ratio: 1 / 1.02 !important; width: auto !important; max-width: 100% !important; margin: 0 auto !important; padding: 0 !important; border: 0 !important; background: none !important; box-shadow: none !important; }
+body:not(#fit):not(#fit):has(.nc-about) .nc-portrait::before { content: "" !important; position: absolute !important; inset: 0 !important; transform: translate(-5%, 4%) scale(.98) !important; background: var(--teal) !important; clip-path: url(#bean) !important; opacity: .9 !important; }
+body:not(#fit):not(#fit):has(.nc-about) .nc-portrait-photo { position: absolute !important; inset: 0 !important; margin: 0 !important; width: 100% !important; height: 100% !important; clip-path: url(#bean) !important; overflow: hidden !important; border-radius: 0 !important; background: var(--mint) !important; }
+body:not(#fit):not(#fit):has(.nc-about) .nc-portrait-photo img { width: 100% !important; height: 100% !important; object-fit: cover !important; object-position: center 14% !important; }
+body:not(#fit):not(#fit):has(.nc-about) .nc-portrait-plate { position: absolute !important; left: -4% !important; bottom: 3% !important; z-index: 3 !important; background: var(--sun) !important; color: var(--ink) !important; border-radius: 16px !important; padding: 10px 16px !important; box-shadow: 0 12px 30px rgba(8,47,46,.22) !important; }
+body:not(#fit):not(#fit):has(.nc-about) .nc-portrait-plate strong { font-family: 'Bricolage Grotesque', sans-serif !important; font-size: clamp(13px,2.2vh,16px) !important; display: block !important; }
+body:not(#fit):not(#fit):has(.nc-about) .nc-portrait-plate span { font-size: 12px !important; color: #3b3216 !important; }
+body:not(#fit):not(#fit):has(.nc-about) .nc-content { width: 100% !important; }
+body:not(#fit):not(#fit):has(.nc-about) .nc-name { font-family: 'Bricolage Grotesque', sans-serif !important; font-weight: 700 !important; letter-spacing: -.025em !important; line-height: 1.04 !important; font-size: clamp(28px,6.4vh,56px) !important; color: var(--ink) !important; margin: 0 !important; }
+body:not(#fit):not(#fit):has(.nc-about) .nc-role { font-family: 'Bricolage Grotesque', sans-serif !important; font-weight: 600 !important; font-size: clamp(15px,2.8vh,21px) !important; color: var(--teal) !important; margin: 4px 0 0 !important; }
+body:not(#fit):not(#fit):has(.nc-about) .nc-quals { font-size: clamp(12.5px,2vh,15px) !important; color: #5b7473 !important; margin: 2px 0 0 !important; }
+body:not(#fit):not(#fit):has(.nc-about) .nc-intro { border: 0 !important; padding: 0 0 clamp(6px,1.4vh,14px) !important; margin: 0 !important; }
+body:not(#fit):not(#fit):has(.nc-about) .nc-bio { font-size: clamp(13px,2.15vh,16px) !important; line-height: 1.55 !important; color: #35504f !important; margin: 0 0 clamp(10px,2.2vh,22px) !important; max-width: 70ch !important; }
+body:not(#fit):not(#fit):has(.nc-about) .nc-details { display: grid !important; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) !important; gap: clamp(14px,2.4vw,40px) !important; background: none !important; border: 0 !important; padding: 0 !important; margin: 0 !important; }
+body:not(#fit):not(#fit):has(.nc-about) .nc-block { background: #fff !important; border: 0 !important; border-radius: clamp(16px,2.8vh,24px) !important; padding: clamp(12px,2.4vh,24px) !important; box-shadow: 0 12px 32px rgba(8,47,46,.08) !important; width: auto !important; max-width: none !important; margin: 0 !important; }
+body:not(#fit):not(#fit):has(.nc-about) .nc-block-title { font-family: 'Bricolage Grotesque', sans-serif !important; font-size: clamp(14px,2.5vh,19px) !important; font-weight: 650 !important; color: var(--ink) !important; margin: 0 0 clamp(6px,1.4vh,12px) !important; }
+body:not(#fit):not(#fit):has(.nc-about) .nc-timeline li { padding: clamp(2px,.7vh,6px) 0 clamp(2px,.7vh,6px) 18px !important; margin: 0 !important; }
+body:not(#fit):not(#fit):has(.nc-about) .nc-tl-role { font-size: clamp(12px,1.95vh,14.5px) !important; font-weight: 600 !important; color: var(--ink) !important; }
+body:not(#fit):not(#fit):has(.nc-about) .nc-tl-place { font-size: clamp(11px,1.8vh,13px) !important; color: #5b7473 !important; }
+body:not(#fit):not(#fit):has(.nc-about) .nc-edu-list dt { color: var(--teal) !important; font-size: 13px !important; font-weight: 700 !important; }
+body:not(#fit):not(#fit):has(.nc-about) .nc-edu-list dd { color: var(--ink) !important; font-size: clamp(12.5px,2vh,14.5px) !important; margin: 0 !important; }
+
+body:not(#fit):not(#fit):has(.nc-about) .our-approach, body:not(#fit):not(#fit):has(.nc-about) .our-work { height: var(--avail) !important; min-height: var(--avail) !important; max-height: var(--avail) !important; padding: 0 !important; margin: 0 !important; overflow: hidden !important; display: flex !important; flex-direction: column !important; justify-content: center !important; border-radius: 0 !important; }
+body:not(#fit):not(#fit):has(.nc-about) .our-approach { background: var(--ink) !important; }
+body:not(#fit):not(#fit):has(.nc-about) .our-work { background: var(--mint) !important; }
+body:not(#fit):not(#fit):has(.nc-about) .our-approach > .container, body:not(#fit):not(#fit):has(.nc-about) .our-work > .container { max-width: 1560px !important; width: 100% !important; padding: var(--vp) var(--side) !important; height: 100% !important; box-sizing: border-box !important; display: flex !important; flex-direction: column !important; justify-content: center !important; }
+body:not(#fit):not(#fit):has(.nc-about) .our-approach .row:not(.section-row) { display: grid !important; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr) !important; gap: clamp(24px,5vw,90px) !important; align-items: center !important; margin: 0 !important; height: calc(var(--avail) - 2 * var(--vp)) !important; flex-wrap: nowrap !important; }
+body:not(#fit):not(#fit):has(.nc-about) .our-approach .row > [class*="col-"] { padding: 0 !important; max-width: none !important; width: auto !important; flex: none !important; min-width: 0 !important; height: 100% !important; display: flex !important; flex-direction: column !important; justify-content: center !important; }
+body:not(#fit):not(#fit):has(.nc-about) .our-approach .row > [class*="col-"]:first-child, body:not(#fit):not(#fit):has(.nc-about) .our-approach .row > [class*="col-"]:last-child { max-width: none !important; width: auto !important; }
+body:not(#fit):not(#fit):has(.nc-about) .our-approach .section-title { margin: 0 0 clamp(8px,2vh,22px) !important; text-align: left !important; }
+body:not(#fit):not(#fit):has(.nc-about) .our-approach .section-title h2 { font-family: 'Bricolage Grotesque', sans-serif !important; font-weight: 700 !important; letter-spacing: -.025em !important; line-height: 1.06 !important; font-size: clamp(24px,5.6vh,48px) !important; color: #fff !important; margin: 0 !important; }
+body:not(#fit):not(#fit):has(.nc-about) .our-approach .section-title h2 span { color: var(--sun) !important; }
+body:not(#fit):not(#fit):has(.nc-about) .our-approach .section-sub-title, body:not(#fit):not(#fit):has(.nc-about) .our-work .section-sub-title { display: none !important; }
+body:not(#fit):not(#fit):has(.nc-about) .approach-item-list { display: block !important; margin: 0 !important; }
+body:not(#fit):not(#fit):has(.nc-about) .approach-item { display: block !important; background: none !important; border: 0 !important; border-top: 1.5px solid rgba(255,255,255,.2) !important; border-radius: 0 !important; box-shadow: none !important; padding: clamp(8px,1.8vh,18px) 0 !important; margin: 0 !important; width: 100% !important; position: relative !important; }
+body:not(#fit):not(#fit):has(.nc-about) .approach-item:last-child { border-bottom: 1.5px solid rgba(255,255,255,.2) !important; }
+body:not(#fit):not(#fit):has(.nc-about) .approach-item .icon-box, body:not(#fit):not(#fit):has(.nc-about) .approach-item::before, body:not(#fit):not(#fit):has(.nc-about) .approach-item::after { display: none !important; }
+body:not(#fit):not(#fit):has(.nc-about) .approach-item-content { width: 100% !important; padding: 0 !important; margin: 0 !important; }
+body:not(#fit):not(#fit):has(.nc-about) .approach-item-content h3 { font-family: 'Bricolage Grotesque', sans-serif !important; font-size: clamp(16px,2.9vh,23px) !important; font-weight: 650 !important; color: var(--sun) !important; margin: 0 0 4px !important; }
+body:not(#fit):not(#fit):has(.nc-about) .approach-item-content p { color: #d3e9e5 !important; font-size: clamp(12.5px,2.05vh,15px) !important; line-height: 1.5 !important; margin: 0 !important; }
+body:not(#fit):not(#fit):has(.nc-about) .approach-item-content ul { display: flex !important; flex-wrap: wrap !important; gap: 4px 18px !important; margin: clamp(4px,1vh,10px) 0 0 !important; padding: 0 !important; list-style: none !important; }
+body:not(#fit):not(#fit):has(.nc-about) .approach-item-content ul li { color: #fff !important; font-size: clamp(11.5px,1.85vh,13.5px) !important; padding-left: 14px !important; position: relative !important; margin: 0 !important; }
+body:not(#fit):not(#fit):has(.nc-about) .approach-item-content ul li::before { content: "" !important; position: absolute !important; left: 0 !important; top: .55em !important; width: 6px !important; height: 6px !important; border-radius: 50% !important; background: var(--sun) !important; }
+body:not(#fit):not(#fit):has(.nc-about) .our-approach-image { position: relative !important; height: min(100%, calc(var(--avail) - 2 * var(--vp))) !important; aspect-ratio: 1 / 1.02 !important; width: auto !important; max-width: 100% !important; margin: 0 auto !important; }
+body:not(#fit):not(#fit):has(.nc-about) .our-approach-image::before { content: "" !important; position: absolute !important; inset: 0 !important; transform: translate(5%, 4%) scale(.98) !important; background: var(--teal) !important; clip-path: url(#bean2) !important; }
+body:not(#fit):not(#fit):has(.nc-about) .our-approach-image figure { position: absolute !important; inset: 0 !important; margin: 0 !important; width: 100% !important; height: 100% !important; clip-path: url(#bean2) !important; overflow: hidden !important; border-radius: 0 !important; }
+body:not(#fit):not(#fit):has(.nc-about) .our-approach-image img { width: 100% !important; height: 100% !important; object-fit: cover !important; object-position: center 20% !important; aspect-ratio: auto !important; }
+
+body:not(#fit):not(#fit):has(.nc-about) .our-work .section-row { margin: 0 0 clamp(8px,2vh,22px) !important; padding: 0 !important; }
+body:not(#fit):not(#fit):has(.nc-about) .our-work .section-row > [class*="col-"] { padding: 0 !important; max-width: none !important; width: 100% !important; }
+body:not(#fit):not(#fit):has(.nc-about) .our-work .section-title { margin: 0 !important; text-align: left !important; }
+body:not(#fit):not(#fit):has(.nc-about) .our-work .section-title h2 { font-family: 'Bricolage Grotesque', sans-serif !important; font-weight: 700 !important; letter-spacing: -.025em !important; line-height: 1.06 !important; font-size: clamp(22px,5vh,44px) !important; color: var(--ink) !important; margin: 0 !important; text-align: left !important; }
+body:not(#fit):not(#fit):has(.nc-about) .our-work .section-title h2 span { color: inherit !important; }
+body:not(#fit):not(#fit):has(.nc-about) .our-work .section-title p { font-size: clamp(12.5px,2vh,15px) !important; color: #35504f !important; margin: 6px 0 0 !important; max-width: 70ch !important; }
+body:not(#fit):not(#fit):has(.nc-about) .our-work .row:not(.section-row) { display: grid !important; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr) !important; gap: clamp(20px,4vw,70px) !important; margin: 0 !important; flex: 1 1 auto !important; min-height: 0 !important; align-items: center !important; flex-wrap: nowrap !important; }
+body:not(#fit):not(#fit):has(.nc-about) .our-work .row:not(.section-row) > [class*="col-"] { padding: 0 !important; max-width: none !important; width: auto !important; flex: none !important; min-width: 0 !important; height: 100% !important; }
+body:not(#fit):not(#fit):has(.nc-about) .our-work-image-box { height: 100% !important; width: 100% !important; margin: 0 !important; padding: 0 !important; position: relative !important; }
+body:not(#fit):not(#fit):has(.nc-about) .our-work-image { position: absolute !important; inset: 0 !important; height: 100% !important; width: 100% !important; margin: 0 !important; border-radius: clamp(20px,3.4vh,34px) !important; overflow: hidden !important; }
+body:not(#fit):not(#fit):has(.nc-about) .our-work-image figure { height: 100% !important; margin: 0 !important; }
+body:not(#fit):not(#fit):has(.nc-about) .our-work-image img { width: 100% !important; height: 100% !important; object-fit: cover !important; aspect-ratio: auto !important; }
+body:not(#fit):not(#fit):has(.nc-about) .work-item-list { display: grid !important; grid-template-columns: 1fr 1fr !important; grid-auto-rows: 1fr !important; gap: var(--g) !important; height: 100% !important; margin: 0 !important; padding: 0 !important; }
+body:not(#fit):not(#fit):has(.nc-about) .work-item { width: auto !important; margin: 0 !important; background: #fff !important; border: 0 !important; border-radius: clamp(16px,2.8vh,24px) !important; box-shadow: 0 12px 30px rgba(8,47,46,.08) !important; padding: clamp(12px,2.4vh,24px) !important; display: flex !important; flex-direction: column !important; justify-content: center !important; gap: 6px !important; min-height: 0 !important; overflow: hidden !important; }
+body:not(#fit):not(#fit):has(.nc-about) .work-item-header ul { list-style: none !important; margin: 0 !important; padding: 0 !important; }
+body:not(#fit):not(#fit):has(.nc-about) .work-item-header li { font-family: 'Bricolage Grotesque', sans-serif !important; font-size: clamp(14px,2.5vh,19px) !important; font-weight: 650 !important; color: var(--ink) !important; padding: 0 !important; margin: 0 !important; }
+body:not(#fit):not(#fit):has(.nc-about) .work-item-header li::before { display: none !important; }
+body:not(#fit):not(#fit):has(.nc-about) .work-item-content p, body:not(#fit):not(#fit):has(.nc-about) .work-item-content li { font-size: clamp(12px,1.95vh,14.5px) !important; line-height: 1.45 !important; color: #46605f !important; margin: 0 !important; }
+
+/* =============== SINGLE (service / blog) =============== */
+body:not(#fit):not(#fit):has(.nc-about) .page-service-single, body:not(#fit):not(#fit):has(.nc-about) .page-single-post { padding: var(--vp) 0 calc(var(--vp) * 2) !important; margin: 0 !important; background: #fff !important; }
+body:not(#fit):not(#fit):has(.nc-about) .page-service-single > .container, body:not(#fit):not(#fit):has(.nc-about) .page-single-post > .container { max-width: 1560px !important; padding: 0 var(--side) !important; width: 100% !important; }
+body:not(#fit):not(#fit):has(.nc-about) .page-service-single .row { display: grid !important; grid-template-columns: minmax(0, 300px) minmax(0, 1fr) !important; gap: clamp(20px,3.6vw,64px) !important; margin: 0 !important; align-items: start !important; flex-wrap: nowrap !important; }
+body:not(#fit):not(#fit):has(.nc-about) .page-service-single .row > [class*="col-"] { padding: 0 !important; max-width: none !important; width: auto !important; flex: none !important; min-width: 0 !important; }
+body:not(#fit):not(#fit):has(.nc-about) .page-single-sidebar { position: sticky !important; top: calc(var(--hdr) + 16px) !important; margin: 0 !important; }
+body:not(#fit):not(#fit):has(.nc-about) .page-category-list { background: var(--paper) !important; border: 0 !important; border-radius: clamp(18px,3vh,26px) !important; padding: clamp(14px,2.6vh,24px) !important; margin: 0 0 var(--g) !important; box-shadow: none !important; }
+body:not(#fit):not(#fit):has(.nc-about) .page-category-list-title h3 { font-family: 'Bricolage Grotesque', sans-serif !important; font-size: 18px !important; font-weight: 700 !important; color: var(--ink) !important; margin: 0 0 10px !important; }
+body:not(#fit):not(#fit):has(.nc-about) .page-category-list ul { list-style: none !important; margin: 0 !important; padding: 0 !important; }
+body:not(#fit):not(#fit):has(.nc-about) .page-category-list ul li { border-bottom: 1px solid rgba(8,47,46,.12) !important; margin: 0 !important; padding: 0 !important; }
+body:not(#fit):not(#fit):has(.nc-about) .page-category-list ul li:last-child { border-bottom: 0 !important; }
+body:not(#fit):not(#fit):has(.nc-about) .page-category-list ul li a { display: block !important; padding: clamp(6px,1.2vh,10px) 0 !important; font-size: 14px !important; color: var(--ink) !important; font-weight: 500 !important; }
+body:not(#fit):not(#fit):has(.nc-about) .page-category-list ul li a:hover, body:not(#fit):not(#fit):has(.nc-about) .page-category-list ul li.active a { color: var(--teal) !important; }
+body:not(#fit):not(#fit):has(.nc-about) .sidebar-cta-box { background: var(--ink) !important; border-radius: clamp(18px,3vh,26px) !important; padding: clamp(14px,2.6vh,24px) !important; color: #fff !important; }
+body:not(#fit):not(#fit):has(.nc-about) .sidebar-cta-box h3 { font-family: 'Bricolage Grotesque', sans-serif !important; color: #fff !important; }
+body:not(#fit):not(#fit):has(.nc-about) .sidebar-cta-box p, body:not(#fit):not(#fit):has(.nc-about) .sidebar-cta-box li, body:not(#fit):not(#fit):has(.nc-about) .sidebar-cta-box a:not(.btn-default) { color: #cfe6e2 !important; }
+body:not(#fit):not(#fit):has(.nc-about) .service-single-content { margin: 0 !important; }
+body:not(#fit):not(#fit):has(.nc-about) .page-single-image, body:not(#fit):not(#fit):has(.nc-about) .post-image { margin: 0 0 clamp(14px,3vh,30px) !important; height: clamp(180px,46vh,460px) !important; border-radius: clamp(20px,3.4vh,34px) !important; overflow: hidden !important; width: 100% !important; }
+body:not(#fit):not(#fit):has(.nc-about) .page-single-image figure, body:not(#fit):not(#fit):has(.nc-about) .post-image figure { margin: 0 !important; height: 100% !important; width: 100% !important; border-radius: 0 !important; }
+body:not(#fit):not(#fit):has(.nc-about) .page-single-image img, body:not(#fit):not(#fit):has(.nc-about) .post-image img { width: 100% !important; height: 100% !important; object-fit: cover !important; aspect-ratio: auto !important; }
+body:not(#fit):not(#fit):has(.nc-about) .post-content { max-width: 880px !important; margin: 0 auto !important; width: 100% !important; }
+body:not(#fit):not(#fit):has(.nc-about) .service-entry, body:not(#fit):not(#fit):has(.nc-about) .post-entry { font-size: 16px !important; line-height: 1.75 !important; color: #35504f !important; }
+body:not(#fit):not(#fit):has(.nc-about) .service-entry h2, body:not(#fit):not(#fit):has(.nc-about) .post-entry h2 { font-family: 'Bricolage Grotesque', sans-serif !important; font-weight: 700 !important; letter-spacing: -.02em !important; color: var(--ink) !important; font-size: clamp(24px,4vh,34px) !important; margin: 1.2em 0 .5em !important; }
+body:not(#fit):not(#fit):has(.nc-about) .service-entry h3, body:not(#fit):not(#fit):has(.nc-about) .post-entry h3 { font-family: 'Bricolage Grotesque', sans-serif !important; font-weight: 650 !important; color: var(--ink) !important; font-size: clamp(18px,3vh,24px) !important; margin: 1.1em 0 .4em !important; }
+body:not(#fit):not(#fit):has(.nc-about) .service-entry h2 span, body:not(#fit):not(#fit):has(.nc-about) .post-entry h2 span { color: inherit !important; }
+body:not(#fit):not(#fit):has(.nc-about) .service-entry ul li, body:not(#fit):not(#fit):has(.nc-about) .post-entry ul li { margin-bottom: 6px !important; }
+
+/* =============== 404 =============== */
+body:not(#fit):not(#fit):has(.nc-about) .error-page { min-height: var(--first) !important; padding: var(--vp) 0 !important; display: flex !important; align-items: center !important; background: var(--paper) !important; }
+body:not(#fit):not(#fit):has(.nc-about) .error-page > .container { max-width: 1560px !important; padding: 0 var(--side) !important; }
+body:not(#fit):not(#fit):has(.nc-about) .error-page .row { display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; gap: clamp(24px,5vw,90px) !important; margin: 0 !important; align-items: center !important; }
+body:not(#fit):not(#fit):has(.nc-about) .error-page .row > [class*="col-"] { padding: 0 !important; max-width: none !important; width: auto !important; flex: none !important; }
+body:not(#fit):not(#fit):has(.nc-about) .error-page-image img { max-height: calc(var(--first) - 4 * var(--vp)) !important; width: auto !important; max-width: 100% !important; display: block !important; margin: 0 auto !important; }
+body:not(#fit):not(#fit):has(.nc-about) .error-page-content-body h2, body:not(#fit):not(#fit):has(.nc-about) .error-page-content h2 { font-family: 'Bricolage Grotesque', sans-serif !important; font-size: clamp(26px,6vh,52px) !important; font-weight: 700 !important; letter-spacing: -.025em !important; color: var(--ink) !important; line-height: 1.05 !important; }
+body:not(#fit):not(#fit):has(.nc-about) .error-page-content-body p { font-size: clamp(13px,2.2vh,17px) !important; color: #46605f !important; }
+
+/* =============== ONLINE CONSULTATION (re-skin) =============== */
+body:not(#fit):not(#fit):has(.nc-about) .consult-page { min-height: var(--avail) !important; padding: var(--vp) 0 !important; background: var(--paper) !important; }
+body:not(#fit):not(#fit):has(.nc-about) .consult-card { border-radius: clamp(20px,3.4vh,32px) !important; overflow: hidden !important; box-shadow: 0 20px 50px rgba(8,47,46,.10) !important; border: 0 !important; background: #fff !important; }
+body:not(#fit):not(#fit):has(.nc-about) .consult-info { background: var(--ink) !important; color: #fff !important; position: relative !important; overflow: hidden !important; }
+body:not(#fit):not(#fit):has(.nc-about) .consult-info::after { content: "" !important; position: absolute !important; right: -20% !important; bottom: -16% !important; width: 72% !important; aspect-ratio: 1 !important; background: var(--teal) !important; clip-path: url(#bean) !important; opacity: .35 !important; pointer-events: none !important; }
+body:not(#fit):not(#fit):has(.nc-about) .consult-info > * { position: relative !important; z-index: 2 !important; }
+body:not(#fit):not(#fit):has(.nc-about) .consult-info h1 { font-family: 'Bricolage Grotesque', sans-serif !important; font-weight: 700 !important; letter-spacing: -.025em !important; color: #fff !important; }
+body:not(#fit):not(#fit):has(.nc-about) .consult-info h1 span { color: var(--sun) !important; }
+body:not(#fit):not(#fit):has(.nc-about) .consult-badge { background: var(--sun) !important; color: var(--ink) !important; border-radius: 999px !important; }
+body:not(#fit):not(#fit):has(.nc-about) .consult-btn, body:not(#fit):not(#fit):has(.nc-about) .consult-form-wrap button[type=submit] { background: var(--sun) !important; color: var(--ink) !important; border-radius: 999px !important; font-weight: 700 !important; border: 0 !important; }
+body:not(#fit):not(#fit):has(.nc-about) .consult-form-wrap h2 { font-family: 'Bricolage Grotesque', sans-serif !important; color: var(--ink) !important; letter-spacing: -.02em !important; }
+body:not(#fit):not(#fit):has(.nc-about) .consult-form-wrap .form-control, body:not(#fit):not(#fit):has(.nc-about) .consult-form-wrap input, body:not(#fit):not(#fit):has(.nc-about) .consult-form-wrap select, body:not(#fit):not(#fit):has(.nc-about) .consult-form-wrap textarea { border-radius: 12px !important; }
+}
+
+/* About page profile: experience entries on one line each so the whole profile fits its screen */
+@media (min-width: 992px) {
+body:not(#fit):not(#fit):has(.nc-about) .nc-tl-role, body:not(#fit):not(#fit):has(.nc-about) .nc-tl-place { display: inline !important; }
+body:not(#fit):not(#fit):has(.nc-about) .nc-tl-place::before { content: " \2014  " !important; color: #8aa3a2 !important; }
+body:not(#fit):not(#fit):has(.nc-about) .nc-edu-list > div { padding: clamp(3px,.8vh,8px) 0 !important; }
+}
+@media (min-width: 992px) and (max-height: 820px) {
+body:not(#fit):not(#fit):has(.nc-about) .nc-bio { display: -webkit-box !important; -webkit-line-clamp: 3 !important; -webkit-box-orient: vertical !important; overflow: hidden !important; }
+body:not(#fit):not(#fit):has(.nc-about) .nc-block { padding: clamp(10px,1.8vh,18px) clamp(12px,1.6vw,22px) !important; }
+}
+@media (min-width: 992px) and (max-height: 600px) {
+body:not(#fit):not(#fit):has(.nc-about) .nc-bio, body:not(#fit):not(#fit):has(.nc-about) .nc-quals { display: none !important; }
+body:not(#fit):not(#fit):has(.nc-about) .nc-timeline li { padding: 1px 0 1px 18px !important; }
+body:not(#fit):not(#fit):has(.nc-about) .nc-tl-role, body:not(#fit):not(#fit):has(.nc-about) .nc-tl-place { font-size: 11.5px !important; }
+body:not(#fit):not(#fit):has(.nc-about) .nc-block-title { margin-bottom: 4px !important; font-size: 14px !important; }
+}
+@media (min-width: 992px) and (max-height: 500px) {
+body:not(#fit):not(#fit):has(.nc-about) .nc-tl-place { display: none !important; }
+body:not(#fit):not(#fit):has(.nc-about) .nc-name { font-size: 26px !important; }
+}
+
+/* About page only: same fonts and buttons as the home page */
+:root:has(.nc-about) { --default-font: 'Figtree', system-ui, sans-serif; --accent-font: 'Bricolage Grotesque', 'Figtree', sans-serif; }
+body:not(#fit):not(#fit):has(.nc-about) .btn-default { background: var(--sun) !important; color: var(--ink) !important; border-radius: 999px !important; font-family: 'Figtree', sans-serif !important; font-weight: 700 !important; }
+body:not(#fit):not(#fit):has(.nc-about) .btn-default:hover { background: var(--ink) !important; color: #fff !important; }
+
+/* About page: full-screen banner */
+@media (min-width: 992px) {
+:root:has(.nc-about) { --first: var(--avail) !important; --band: 0px !important; }
+body:not(#fit):not(#fit):has(.nc-about) .page-header.ab-banner { height: calc(100vh - 44px - var(--hdr)) !important; min-height: 340px !important; background: #061f1e url(../images/hero-bg-image.jpg) right center / cover no-repeat !important; position: relative !important; overflow: hidden !important; display: flex !important; align-items: center !important; }
+body:not(#fit):not(#fit):has(.nc-about) .page-header.ab-banner::before { display: block !important; content: "" !important; position: absolute !important; inset: 0 !important; background: linear-gradient(90deg, rgba(6,31,30,.96) 0%, rgba(6,31,30,.82) 38%, rgba(6,31,30,.15) 70%, rgba(6,31,30,0) 100%) !important; }
+body:not(#fit):not(#fit):has(.nc-about) .page-header.ab-banner::after { display: none !important; }
+body:not(#fit):not(#fit):has(.nc-about) .ab-banner > .container { position: relative !important; z-index: 2 !important; }
+body:not(#fit):not(#fit):has(.nc-about) .ab-banner .page-header-box { flex-direction: column !important; align-items: flex-start !important; justify-content: center !important; gap: clamp(10px,2.4vh,22px) !important; max-width: 640px !important; }
+body:not(#fit):not(#fit):has(.nc-about) .ab-banner .page-header-box nav { order: 1 !important; }
+body:not(#fit):not(#fit):has(.nc-about) .ab-banner .page-header-box h1 { order: 2 !important; font-size: clamp(40px,11vh,104px) !important; line-height: .98 !important; }
+body:not(#fit):not(#fit):has(.nc-about) .ab-banner .ab-lead { order: 3 !important; color: #cfe6e2 !important; font-size: clamp(15px,2.6vh,20px) !important; line-height: 1.55 !important; margin: 0 !important; max-width: 46ch !important; }
+body:not(#fit):not(#fit):has(.nc-about) .ab-banner .ab-actions { order: 4 !important; display: flex !important; align-items: center !important; gap: clamp(16px,2vw,32px) !important; margin-top: clamp(4px,1vh,10px) !important; }
+body:not(#fit):not(#fit):has(.nc-about) .ab-banner .ab-link { color: #fff !important; font-weight: 600 !important; text-decoration: underline !important; text-decoration-color: var(--sun) !important; text-underline-offset: 6px !important; text-decoration-thickness: 2px !important; }
+body:not(#fit):not(#fit):has(.nc-about) .ab-banner .ab-link:hover { color: var(--sun) !important; }
+body:not(#fit):not(#fit):has(.nc-about) .ab-scroll { position: absolute !important; left: 50% !important; bottom: clamp(14px,3.4vh,34px) !important; width: 44px !important; height: 44px !important; margin-left: -22px !important; border-radius: 50% !important; background: var(--sun) !important; z-index: 3 !important; display: block !important; }
+body:not(#fit):not(#fit):has(.nc-about) .ab-scroll::before { content: "" !important; position: absolute !important; left: 50% !important; top: 50% !important; width: 10px !important; height: 10px !important; border-right: 2.5px solid var(--ink) !important; border-bottom: 2.5px solid var(--ink) !important; transform: translate(-50%, -65%) rotate(45deg) !important; }
+body:not(#fit):not(#fit):has(.nc-about) .about-us.nc-about, body:not(#fit):not(#fit):has(.nc-about) .our-approach, body:not(#fit):not(#fit):has(.nc-about) .our-work { scroll-margin-top: var(--hdr) !important; }
+}
+@media (min-width: 992px) and (max-height: 520px) { body:not(#fit):not(#fit):has(.nc-about) .ab-banner .ab-lead { display: none !important; } body:not(#fit):not(#fit):has(.nc-about) .ab-banner .page-header-box h1 { font-size: 40px !important; } }
+@media (min-width: 992px) and (max-height: 520px) { body:not(#fit):not(#fit):has(.nc-about) .our-approach ul { display: none !important; } }
+
+
+/* ===================== 2026-11-04 FIXES ===================== */
+/* FAQ: yellow circle + plus/minus perfectly centred (all FAQ accordions) */
+body:not(#fit):not(#fit):not(#fit) .faq-accordion .accordion-item .accordion-button::after,
+body:not(#fit):not(#fit):not(#fit) .faq-accordion .accordion-item .accordion-button.collapsed::after,
+body:not(#fit):not(#fit):not(#fit) .faq-accordion .accordion-item .accordion-button:not(.collapsed)::after {
+    position: absolute !important; top: 50% !important; margin: 0 !important; transform: translateY(-50%) !important;
+    display: flex !important; align-items: center !important; justify-content: center !important;
+    padding: 0 !important; line-height: 1 !important; text-align: center !important;
+    width: clamp(24px, 3.8vh, 32px) !important; height: clamp(24px, 3.8vh, 32px) !important; border-radius: 50% !important;
+    background-image: none !important; background-color: var(--sun, #F5B83D) !important;
+    color: var(--ink, #082F2E) !important; font-family: 'Font Awesome 6 Free' !important; font-weight: 900 !important; font-size: 13px !important;
+}
+body:not(#fit):not(#fit):not(#fit) .faq-accordion .accordion-item .accordion-button.collapsed::after { content: '\2b' !important; }
+body:not(#fit):not(#fit):not(#fit) .faq-accordion .accordion-item .accordion-button:not(.collapsed)::after { content: '\f068' !important; }
+
+/* Home blog: right-side images shown FULL (100% x 100%, nothing cropped) */
+body:not(#fit):not(#fit):not(#fit) .our-blog #home-blog-row > :not(:first-child) .post-featured-image { flex: 0 0 48% !important; background: #eef3f6 !important; }
+body:not(#fit):not(#fit):not(#fit) .our-blog #home-blog-row > :not(:first-child) .post-featured-image img { width: 100% !important; height: 100% !important; object-fit: contain !important; object-position: center !important; transform: none !important; }
+
+/* Image shapes: kidney ONLY on About + FAQ. Other sections get their own shapes. */
+body:not(#fit):not(#fit):not(#fit) .why-choose-image-1::before { clip-path: none !important; border-radius: 90px 28px 90px 28px !important; transform: translate(5%, 4%) !important; }
+body:not(#fit):not(#fit):not(#fit) .why-choose-image-1 figure { clip-path: none !important; border-radius: 90px 28px 90px 28px !important; }
+body:not(#fit):not(#fit):not(#fit) .feature-image-box-1::before { clip-path: none !important; border-radius: 999px 999px 28px 28px !important; transform: translate(-5%, 4%) !important; }
+body:not(#fit):not(#fit):not(#fit) .feature-image { clip-path: none !important; border-radius: 999px 999px 28px 28px !important; }

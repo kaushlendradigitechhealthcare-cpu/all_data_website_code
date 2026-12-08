@@ -1,0 +1,44 @@
+ONLINE CONSULTATION + SCREEN-FIT UPDATE
+=======================================
+
+WHAT'S NEW
+1. Every main section on Home / About / Contact / Online Consultation fits one laptop screen
+   (pure CSS: css/fit-screen.css + fit-screen-v4.css (home) + fit-screen-v5.css (inner pages) and css/fonts/, loaded by includes/head.php - no JavaScript needed).
+2. New page  online-consultation.php  : patient fills a form, PAYS FIRST (Razorpay), and only then
+   is the slot confirmed. Confirmation goes to the patient AND the admin by Email, WhatsApp and SMS.
+   The header "Book Appointment" button now opens this page; "Online Consult" was added to the menu.
+3. Admin panel > Consultations : list, filters, CSV export, details, meeting link, status, resend.
+   Admin panel > Settings > Online Consultation : fee, slots, Razorpay keys, notification channels.
+
+INSTALL (5 minutes)
+1. Back up the site, upload this zip's contents over the site root (overwrite).
+2. Database: nothing to do - the `consultations` table is created automatically. (Optional: import
+   consultation-update.sql in phpMyAdmin.)
+3. Log in to admin > Settings > Online Consultation and fill in:
+   - Fee, time slots, available days (defaults: Rs 500, 10:00-17:00, Mon-Sat - CHANGE THESE)
+   - Razorpay Key ID + Key Secret (Razorpay Dashboard > Account & Settings > API Keys).
+     Start with rzp_test_ keys, make a test booking, then switch to rzp_live_ keys.
+   - Admin email / WhatsApp / mobile numbers that should receive each new booking.
+4. Admin > Settings > Email Configuration: fill SMTP (works without Composer now; if SMTP is empty the
+   server's mail() is used).
+5. Optional but recommended: Razorpay Dashboard > Webhooks > add
+      https://YOUR-DOMAIN/razorpay-webhook.php   events: payment.captured, order.paid
+   with the same secret saved in the settings page (confirms bookings even if the patient closes the tab).
+
+WHATSAPP (Meta WhatsApp Cloud API)
+- Create an approved MESSAGE TEMPLATE (category Utility) and paste its name in settings.
+  Patient template variables: {{1}} name, {{2}} booking ID, {{3}} date, {{4}} time, {{5}} mode.
+  Admin template variables:   {{1}} patient, {{2}} phone, {{3}} date, {{4}} time, {{5}} booking ID.
+- Without a template, plain text is sent, which WhatsApp only delivers inside the 24-hour window.
+
+SMS (India needs DLT-registered templates)
+- Fast2SMS (DLT route) or MSG91 (Flow). Enter API key, sender ID and template IDs in settings.
+  Fast2SMS variable order - patient: name | booking ID | date | time | mode ; admin: patient | phone | date | time | booking ID.
+  MSG91 variables: ##name## ##ref## ##date## ##time## ##mode## ##phone##
+
+Use "Send a test message" at the bottom of the settings page to check each channel.
+Every send result is shown on Consultations > View, with a "Resend all" button.
+
+ALSO FIXED (existing admin bugs)
+- Search boxes in Blogs / Services / Testimonials / Gallery / Contacts crashed (repeated :q parameter).
+- Contacts: pagination links and "Share on WhatsApp" link were wrong; dashboard "contacts" count was always 0.

@@ -1,0 +1,427 @@
+// =========================================================
+// Admin Panel SCSS
+// Compile with: sass admin/assets/scss/style.scss admin/assets/css/style.css --style=compressed
+// =========================================================
+
+// ---------- Variables ----------
+$sidebar-width: 250px;
+$topbar-height: 64px;
+
+$color-bg: #f4f6f9;
+$color-white: #ffffff;
+$color-border: #e5e7eb;
+$color-text: #1f2937;
+$color-text-muted: #6b7280;
+
+$color-primary: #2563eb;
+$color-primary-dark: #1d4ed8;
+$color-success: #16a34a;
+$color-danger: #dc2626;
+$color-warning: #d97706;
+$color-info: #0891b2;
+
+$radius: 10px;
+$shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+$shadow-md: 0 4px 12px rgba(0,0,0,0.06);
+
+$font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+
+// ---------- Mixins ----------
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+}
+
+@mixin card {
+  background: $color-white;
+  border-radius: $radius;
+  box-shadow: $shadow-sm;
+  border: 1px solid $color-border;
+}
+
+@mixin status-color($bg, $fg) {
+  background: $bg;
+  color: $fg;
+}
+
+// ---------- Base ----------
+* { box-sizing: border-box; }
+
+body {
+  font-family: $font-family;
+  background: $color-bg;
+  color: $color-text;
+  margin: 0;
+}
+
+a { text-decoration: none; }
+
+// ---------- Layout ----------
+.admin-wrapper {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  width: $sidebar-width;
+  background: #111827;
+  color: #e5e7eb;
+  position: fixed;
+  top: 0; left: 0; bottom: 0;
+  overflow-y: auto;
+  z-index: 1030;
+  transition: transform 0.25s ease;
+
+  .sidebar-brand {
+    @include flex-center;
+    gap: 10px;
+    padding: 20px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: $color-white;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .sidebar-nav {
+    padding: 12px 0;
+
+    .nav-link {
+      @include flex-center;
+      gap: 12px;
+      padding: 11px 20px;
+      color: #cbd5e1;
+      font-size: 0.92rem;
+      position: relative;
+
+      i { width: 18px; text-align: center; }
+
+      &:hover { background: rgba(255,255,255,0.06); color: $color-white; }
+      &.active { background: $color-primary; color: $color-white; }
+
+      .badge-count {
+        margin-left: auto;
+        background: $color-danger;
+        color: $color-white;
+        font-size: 0.7rem;
+        padding: 1px 7px;
+        border-radius: 999px;
+      }
+    }
+
+    .nav-divider {
+      height: 1px;
+      background: rgba(255,255,255,0.08);
+      margin: 10px 20px;
+    }
+  }
+}
+
+.main-content {
+  margin-left: $sidebar-width;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  @include flex-center;
+  height: $topbar-height;
+  background: $color-white;
+  border-bottom: 1px solid $color-border;
+  padding: 0 20px;
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+  gap: 14px;
+
+  .sidebar-toggle {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    color: $color-text;
+  }
+
+  .page-title {
+    font-size: 1.15rem;
+    font-weight: 600;
+    margin: 0;
+    flex: 1;
+  }
+
+  .topbar-right {
+    @include flex-center;
+    gap: 16px;
+  }
+
+  .notif-btn {
+    position: relative;
+    background: none;
+    border: none;
+    font-size: 1.1rem;
+    color: $color-text-muted;
+
+    .notif-dot {
+      position: absolute;
+      top: 2px; right: 2px;
+      width: 8px; height: 8px;
+      background: $color-danger;
+      border-radius: 50%;
+    }
+  }
+
+  .admin-profile-btn {
+    @include flex-center;
+    gap: 8px;
+    background: none;
+    border: none;
+
+    img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; }
+    span { font-size: 0.9rem; font-weight: 500; }
+  }
+}
+
+.page-body {
+  padding: 24px;
+}
+
+// ---------- Cards / Panels ----------
+.panel {
+  @include card;
+  overflow: hidden;
+}
+
+.panel-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid $color-border;
+  font-weight: 600;
+}
+
+// ---------- Dashboard Stat Cards ----------
+.stat-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.stat-card {
+  @include card;
+  @include flex-center;
+  gap: 14px;
+  padding: 18px;
+
+  .stat-icon {
+    width: 48px; height: 48px;
+    border-radius: 12px;
+    @include flex-center;
+    justify-content: center;
+    font-size: 1.2rem;
+    color: $color-white;
+
+    &.bg-blue { background: $color-primary; }
+    &.bg-green { background: $color-success; }
+    &.bg-purple { background: #7c3aed; }
+    &.bg-orange { background: #ea580c; }
+    &.bg-yellow { background: #ca8a04; }
+    &.bg-red { background: $color-danger; }
+  }
+
+  .stat-value { font-size: 1.4rem; font-weight: 700; }
+  .stat-label { font-size: 0.8rem; color: $color-text-muted; }
+}
+
+// ---------- Tables ----------
+.table { margin-bottom: 0; font-size: 0.9rem; }
+.table thead th { background: #f9fafb; font-weight: 600; font-size: 0.78rem; text-transform: uppercase; color: $color-text-muted; border-bottom: 1px solid $color-border; }
+
+.thumb-img { width: 48px; height: 48px; object-fit: cover; border-radius: 6px; }
+.thumb-img-lg { max-width: 160px; max-height: 120px; object-fit: cover; border-radius: 8px; }
+
+// ---------- Status Badges ----------
+.badge-status {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: capitalize;
+
+  &.status-active, &.status-published, &.status-contacted { @include status-color(#dcfce7, #15803d); }
+  &.status-inactive, &.status-draft, &.status-unread { @include status-color(#fee2e2, #b91c1c); }
+  &.status-read { @include status-color(#fef3c7, #92400e); }
+}
+
+.badge-status-btn {
+  border: none;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+
+  &.status-active { @include status-color(#dcfce7, #15803d); }
+  &.status-inactive { @include status-color(#fee2e2, #b91c1c); }
+}
+
+// ---------- Activity List ----------
+.activity-list {
+  li {
+    display: flex;
+    gap: 10px;
+    padding: 10px 16px;
+    border-bottom: 1px solid $color-border;
+    font-size: 0.85rem;
+
+    i { color: $color-primary; margin-top: 4px; font-size: 0.5rem; }
+    &:last-child { border-bottom: none; }
+  }
+}
+
+// ---------- Gallery ----------
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+}
+
+.gallery-item {
+  position: relative;
+  border-radius: $radius;
+  overflow: hidden;
+  aspect-ratio: 1;
+
+  img { width: 100%; height: 100%; object-fit: cover; }
+
+  .gallery-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.75), transparent 60%);
+    color: $color-white;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 8px;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  &:hover .gallery-overlay { opacity: 1; }
+}
+
+// ---------- Video Grid ----------
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.video-card {
+  @include card;
+  overflow: hidden;
+}
+
+.video-thumb-wrap {
+  position: relative;
+  cursor: pointer;
+  aspect-ratio: 16/9;
+
+  img { width: 100%; height: 100%; object-fit: cover; }
+
+  .play-overlay {
+    position: absolute; inset: 0;
+    @include flex-center;
+    justify-content: center;
+    background: rgba(0,0,0,0.25);
+    color: $color-white;
+    font-size: 1.8rem;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  &:hover .play-overlay { opacity: 1; }
+}
+
+.video-card-body { padding: 12px; }
+
+// ---------- Forms ----------
+.form-label { font-weight: 500; font-size: 0.88rem; }
+.form-control, .form-select { font-size: 0.9rem; }
+
+// ---------- Settings Tabs ----------
+.settings-tabs .nav-link {
+  color: $color-text-muted;
+  border: none;
+  border-bottom: 2px solid transparent;
+
+  &.active { color: $color-primary; border-bottom-color: $color-primary; background: none; }
+}
+
+// ---------- Auth Pages ----------
+.auth-body {
+  @include flex-center;
+  justify-content: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #1e3a8a, #1e40af);
+}
+
+.auth-card {
+  @include card;
+  width: 100%;
+  max-width: 400px;
+  padding: 36px 32px;
+  text-align: center;
+
+  h2 { margin: 6px 0 2px; font-size: 1.4rem; }
+
+  .auth-logo {
+    width: 60px; height: 60px;
+    background: $color-primary;
+    color: $color-white;
+    border-radius: 16px;
+    @include flex-center;
+    justify-content: center;
+    font-size: 1.5rem;
+    margin: 0 auto 12px;
+  }
+
+  form { text-align: left; }
+}
+
+.otp-input {
+  text-align: center;
+  font-size: 1.6rem;
+  letter-spacing: 10px;
+  font-weight: 600;
+}
+
+// ---------- Empty / Loading states ----------
+.empty-state {
+  text-align: center;
+  padding: 48px 20px;
+  color: $color-text-muted;
+
+  i { font-size: 2.4rem; margin-bottom: 12px; opacity: 0.4; }
+}
+
+// ---------- Toasts ----------
+.toast { min-width: 260px; }
+
+// ---------- Responsive ----------
+@media (max-width: 991px) {
+  .sidebar { transform: translateX(-100%); }
+  .sidebar.show { transform: translateX(0); }
+  .main-content { margin-left: 0; }
+  .topbar .sidebar-toggle { display: block; }
+}
+
+@media (max-width: 576px) {
+  .page-body { padding: 14px; }
+  .stat-cards { grid-template-columns: 1fr 1fr; }
+  .auth-card { padding: 26px 20px; }
+}
+
+// ---------- Dark mode (optional, toggled via body.dark-mode) ----------
+body.dark-mode {
+  background: #0f172a;
+  color: #e2e8f0;
+
+  .panel, .stat-card, .topbar, .video-card { background: #1e293b; border-color: #334155; }
+  .table thead th { background: #1e293b; color: #94a3b8; }
+}

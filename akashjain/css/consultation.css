@@ -1,0 +1,92 @@
+/* Online consultation page (online-consultation.php + consultation-success.php) */
+.consult-page{ background:#f4f7f8; padding:28px 0; }
+.consult-card{
+    display:grid; grid-template-columns: 5fr 7fr;
+    background:#fff; border-radius:24px; overflow:hidden;
+    box-shadow:0 18px 50px rgba(0,54,111,.12);
+}
+.consult-info{
+    background:linear-gradient(160deg,#00366F 0%,#006f78 60%,#008E7E 100%);
+    color:#fff; padding:34px 36px; display:flex; flex-direction:column; gap:14px; justify-content:center;
+}
+.consult-badge{ align-self:flex-start; background:rgba(255,255,255,.16); border-radius:100px; padding:7px 16px; font-size:13px; }
+.consult-info h1{ color:#fff; font-size:34px; line-height:1.15; margin:0; }
+.consult-info h1 span{ color:#9ff1e4; }
+.consult-lead{ margin:0; font-size:15px; line-height:1.5; color:rgba(255,255,255,.88); }
+.consult-fee{
+    display:flex; align-items:center; justify-content:space-between; gap:16px;
+    background:rgba(255,255,255,.12); border:1px solid rgba(255,255,255,.2); border-radius:16px; padding:14px 18px;
+}
+.consult-fee small{ display:block; font-size:12px; opacity:.85; }
+.consult-fee strong{ font-size:34px; line-height:1.1; }
+.consult-fee-meta{ font-size:13px; line-height:1.7; text-align:right; }
+.consult-steps{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px; }
+.consult-steps li{ display:flex; align-items:center; gap:12px; font-size:14.5px; }
+.consult-steps b{
+    flex:0 0 28px; height:28px; border-radius:50%; background:#fff; color:#00366F;
+    display:flex; align-items:center; justify-content:center; font-size:13px;
+}
+.consult-safe{ margin:0; font-size:12.5px; line-height:1.5; opacity:.85; }
+
+.consult-form-wrap{ padding:26px 34px; display:flex; align-items:center; }
+#consultForm{ width:100%; }
+#consultForm h2{ font-size:26px; color:#00366F; margin:0 0 14px; }
+.cf-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:11px 14px; }
+.cf-field{ display:flex; flex-direction:column; gap:4px; margin:0; }
+.cf-field > span{ font-size:12.5px; font-weight:600; color:#00366F; }
+.cf-span2{ grid-column: span 2; }
+.cf-span3{ grid-column: span 3; }
+.cf-field input, .cf-field select, .cf-field textarea{
+    width:100%; border:1px solid #d5dfe3; border-radius:10px; background:#f8fbfb;
+    padding:9px 12px; font-size:14px; color:#1f2937; font-family:inherit; outline:none; transition:border-color .2s, box-shadow .2s;
+}
+.cf-field textarea{ resize:none; }
+.cf-field input:focus, .cf-field select:focus, .cf-field textarea:focus{ border-color:#008E7E; box-shadow:0 0 0 3px rgba(0,142,126,.15); background:#fff; }
+.cf-field .cf-bad{ border-color:#e65757 !important; }
+.cf-hp{ position:absolute; left:-9999px; width:1px; height:1px; opacity:0; }
+.cf-consent{ display:flex; gap:9px; align-items:flex-start; font-size:12.5px; line-height:1.45; color:#59585D; margin:12px 0 8px; }
+.cf-consent input{ margin-top:3px; accent-color:#008E7E; }
+.cf-msg{ min-height:18px; font-size:13.5px; margin-bottom:6px; }
+.cf-msg.err{ color:#d64545; } .cf-msg.ok{ color:#0a8a4c; }
+.consult-btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:10px; border:0; cursor:pointer;
+    background:#008E7E; color:#fff; font-size:16px; font-weight:600; padding:14px 26px; border-radius:100px;
+    width:100%; transition:background .2s, transform .2s; text-decoration:none;
+}
+.consult-btn:hover{ background:#00366F; color:#fff; transform:translateY(-1px); }
+.consult-btn[disabled]{ opacity:.65; cursor:wait; transform:none; }
+.consult-btn-alt{ background:#fff; color:#00366F; border:1px solid #00366F; margin-top:10px; }
+.consult-closed{ text-align:center; width:100%; }
+.consult-closed i{ font-size:40px; color:#008E7E; margin-bottom:10px; }
+.consult-closed .consult-btn{ width:auto; }
+
+/* Confirmation page */
+.consult-done{ max-width:760px; margin:0 auto; background:#fff; border-radius:24px; padding:34px 38px; box-shadow:0 18px 50px rgba(0,54,111,.12); text-align:center; }
+.consult-done .tick{ width:68px; height:68px; border-radius:50%; background:#e3f7f2; color:#008E7E; font-size:32px; display:flex; align-items:center; justify-content:center; margin:0 auto 12px; }
+.consult-done .tick.wait{ background:#fff4df; color:#c98a00; }
+.consult-done h1{ font-size:32px; color:#00366F; margin:0 0 6px; }
+.consult-done p.sub{ color:#59585D; margin:0 0 18px; }
+.consult-sum{ text-align:left; background:#f4f8f8; border-radius:16px; padding:6px 20px; margin:0 0 18px; }
+.consult-sum div{ display:flex; justify-content:space-between; gap:16px; padding:10px 0; border-bottom:1px solid #e0eaea; font-size:15px; }
+.consult-sum div:last-child{ border-bottom:0; }
+.consult-sum b{ color:#00366F; }
+.consult-actions{ display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+.consult-actions .consult-btn{ width:auto; padding:12px 24px; }
+.consult-note{ font-size:13px; color:#6b7280; margin-top:14px; }
+
+@media (max-width: 991px){
+    .consult-page{ padding:20px 0; }
+    .consult-card{ grid-template-columns:1fr; }
+    .consult-info{ padding:26px 22px; }
+    .consult-info h1{ font-size:28px; }
+    .consult-form-wrap{ padding:22px 18px; }
+    .cf-grid{ grid-template-columns:1fr 1fr; }
+    .cf-span3{ grid-column: span 2; }
+}
+@media (max-width: 575px){
+    .cf-grid{ grid-template-columns:1fr; }
+    .cf-span2, .cf-span3{ grid-column: span 1; }
+    .consult-fee{ flex-direction:column; align-items:flex-start; }
+    .consult-fee-meta{ text-align:left; }
+    .consult-done{ padding:26px 18px; }
+}
