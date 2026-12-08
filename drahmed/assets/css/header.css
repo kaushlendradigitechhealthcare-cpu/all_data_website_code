@@ -1,0 +1,215 @@
+/* Keep both header rows aligned to the same content container. */
+.header-style-two .header-top,
+.header-style-two .header-lower .outer-container {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.header-style-two .header-top .top-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 24px;
+}
+
+.header-style-two .header-top .info-list {
+  display: flex;
+  flex: 1 1 720px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 24px;
+  min-width: 0;
+}
+
+.header-style-two .header-top .top-inner .info-list li {
+  margin: 0;
+  padding-left: 24px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.header-style-two .header-top .info-list li i,
+.header-style-two .header-top .info-list li img {
+  position: absolute;
+  left: 0;
+  top: 3px;
+  width: 16px;
+  height: 16px;
+  font-size: 16px;
+  object-fit: contain;
+}
+
+.header-style-two .header-top .social-links {
+  flex: 0 0 auto;
+  flex-wrap: nowrap;
+  margin-left: auto;
+}
+
+.header-style-two .header-top .info-list::after,
+.header-style-two .header-top .social-links::after {
+  display: none;
+}
+
+.header-style-two .header-lower .outer-box {
+  gap: 24px;
+}
+
+.header-style-two .header-lower .menu-right-content {
+  flex-shrink: 0;
+}
+
+.mobile-appointment-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+@media (max-width: 1200px) {
+  .header-style-two .header-top,
+  .header-style-two .header-lower .outer-container {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .header-style-two .header-top .top-inner {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .header-style-two .header-lower .outer-box {
+    gap: 16px;
+  }
+
+  .header-style-two .header-lower .outer-box::before {
+    display: none;
+  }
+
+  .header-style-two .logo-box {
+    display: block;
+    flex: 0 1 200px;
+    min-width: 0;
+    padding: 14px 0;
+  }
+
+  .header-style-two .logo img {
+    display: block;
+    width: 100%;
+    max-width: 200px;
+    height: auto;
+  }
+
+  .header-style-two .menu-area {
+    margin-left: auto;
+  }
+
+  .header-style-two .mobile-nav-toggler {
+    float: none;
+    width: 48px;
+    min-height: 48px;
+    padding: 12px 9px;
+    border-radius: 6px;
+  }
+}
+
+@media (max-width: 767px) {
+  .header-style-two .auto-container {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .header-style-two .header-top {
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+
+  .header-style-two .header-top .top-inner,
+  .header-style-two .header-top .info-list {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    width: 100%;
+  }
+
+  .header-style-two .header-top .info-list {
+    flex-basis: auto;
+  }
+
+  .header-style-two .header-top .social-links {
+    margin-left: 0;
+    align-self: flex-start;
+  }
+
+  .header-style-two .header-top .info-list li {
+    display: block;
+    margin: 0;
+    padding-left: 26px;
+    font-size: 13px;
+    line-height: 1.6;
+    white-space: normal;
+  }
+
+  .header-style-two .header-top .info-list li i {
+    top: 3px;
+    font-size: 16px;
+  }
+
+  .header-style-two .header-top .info-list li img {
+    position: absolute;
+    left: 0;
+    top: 3px;
+    width: 16px;
+    height: 16px;
+    object-fit: contain;
+  }
+
+  .header-style-two .header-top .social-links {
+    display: flex;
+    gap: 12px;
+  }
+
+  .header-style-two .header-top .social-links li {
+    float: none;
+    margin: 0;
+  }
+
+  .header-style-two .header-lower .outer-box {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 48px;
+    gap: 12px 16px;
+    padding: 14px 0;
+  }
+
+  .header-style-two .header-lower .logo-box {
+    padding: 0;
+  }
+
+  .header-style-two .header-lower .menu-right-content {
+    grid-column: 1 / -1;
+    margin: 0;
+    padding: 0;
+  }
+
+  .header-style-two .mobile-appointment-btn {
+    width: 100%;
+    min-height: 44px;
+    border-radius: 6px;
+  }
+
+  .header-style-two .mobile-appointment-btn span {
+    width: 100%;
+    padding: 10px 16px;
+  }
+}
+
+.mobile-menu .nav-logo {
+  padding: 60px 24px 24px;
+}
+
+.mobile-menu .nav-logo a {
+  display: inline-block;
+  padding: 10px;
+  background: #fff;
+  border-radius: 6px;
+}

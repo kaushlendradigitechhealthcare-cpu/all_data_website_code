@@ -1,0 +1,145 @@
+/* Shared typography, loaded after the module and responsive styles. */
+:root {
+  --text-color: #4b5563;
+  --body-size: 1.0625rem;
+}
+
+body {
+  font-family: var(--text-font);
+  font-size: var(--body-size);
+  line-height: 1.75;
+}
+
+body p {
+  font-size: var(--body-size);
+  line-height: 1.75;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--title-font);
+  font-weight: 600;
+}
+
+body .sec-title h2,
+body .doctor-overview__content h2 {
+  font-size: clamp(1.875rem, 3.2vw, 2.75rem);
+  line-height: 1.25;
+}
+
+body .page-title h1 {
+  font-size: clamp(2rem, 4vw, 3.125rem);
+  line-height: 1.2;
+}
+
+body .mbh-hero-heading {
+  font-size: clamp(2rem, 4.5vw, 4rem);
+  line-height: 1.2;
+}
+
+body .sec-title .sub-title,
+body .mbh-hero-eyebrow {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+body .theme-btn,
+body .mbh-hero-link {
+  font-size: 1rem;
+  line-height: 1.5;
+  font-weight: 500;
+  white-space: normal;
+}
+
+body input,
+body select,
+body textarea,
+body .nice-select {
+  font-family: var(--text-font);
+  font-size: 1rem;
+}
+
+body .page-title .bread-crumb li {
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+/* Consistent, visible social buttons in the header and footer. */
+.header-top .top-inner .social-links,
+.main-footer .logo-widget .social-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.header-top .top-inner .social-links li,
+.main-footer .logo-widget .social-links li {
+  float: none;
+  margin: 0;
+  padding: 0;
+  width: auto;
+  height: auto;
+  border: 0;
+}
+
+.header-top .top-inner .social-links li a,
+.main-footer .logo-widget .social-links li a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  border-radius: 50%;
+  background: #243349;
+  color: #fff;
+  font-size: 18px;
+  line-height: 1;
+  text-decoration: none;
+  transition: background-color 180ms ease, border-color 180ms ease,
+    transform 180ms ease, box-shadow 180ms ease;
+}
+
+.header-top .top-inner .social-links li a:hover,
+.header-top .top-inner .social-links li a:focus-visible,
+.main-footer .logo-widget .social-links li a:hover,
+.main-footer .logo-widget .social-links li a:focus-visible {
+  background: #9d6268;
+  border-color: #fff;
+  color: #fff;
+  transform: translateY(-3px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.header-top .top-inner .social-links li a:focus-visible,
+.main-footer .logo-widget .social-links li a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header-top .top-inner .social-links li a,
+  .main-footer .logo-widget .social-links li a {
+    transition: none;
+    transform: none;
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --body-size: 1rem;
+  }
+
+  /* Let larger text and wrapped buttons determine the hero height. */
+  body .mbh-video-hero {
+    height: auto;
+    /* min-height: 420px; */
+  }
+
+  body .mbh-hero-container {
+    height: auto;
+    /* min-height: 420px; */
+  }
+}

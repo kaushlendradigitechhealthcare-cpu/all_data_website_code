@@ -1,0 +1,6 @@
+Robots.txt
+
+User-agent: *
+Disallow: /private/
+Disallow: /tmp/
+Sitemap: https://drankittyagi.com/sitemap.xml 

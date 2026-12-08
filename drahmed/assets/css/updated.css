@@ -1,0 +1,301 @@
+/* ==========================================
+   MBH VIDEO HERO BANNER
+========================================== */
+
+
+
+/* Background video */
+
+
+
+/* Dark overlay */
+
+.mbh-hero-shade {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+
+ 
+}
+
+/* Content layout */
+
+.mbh-hero-container {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+
+    padding: 50px 7%;
+}
+
+.mbh-hero-text {
+    width: 100%;
+    max-width: 760px;
+    color: #fff;
+}
+
+/* Eyebrow text */
+
+.mbh-hero-eyebrow {
+    display: inline-block;
+    margin-bottom: 18px;
+
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+/* Main heading */
+
+.mbh-hero-heading {
+    margin: 0 0 22px;
+    color: #fff;
+
+    font-size: clamp(36px, 4.5vw, 64px);
+    font-weight: 700;
+    line-height: 1.15;
+    overflow-wrap: break-word;
+}
+
+.mbh-hero-heading span {
+    display: block;
+    color: #f4c36a;
+}
+
+/* Description */
+
+.mbh-hero-description {
+    max-width: 600px;
+    margin: 0 0 30px;
+
+    color: #fff;
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+/* Action buttons */
+
+.mbh-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+}
+
+.mbh-hero-link {
+    min-height: 50px;
+    padding: 13px 28px;
+    box-sizing: border-box;
+
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    border: 2px solid transparent;
+    border-radius: 4px;
+
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    text-align: center;
+
+    transition: all 0.3s ease;
+}
+
+/* Primary button */
+
+.mbh-hero-link-primary {
+    color: #171717;
+    background: #f4c36a;
+    border-color: #f4c36a;
+}
+
+.mbh-hero-link-primary:hover {
+    color: #fff;
+    background: transparent;
+    border-color: #fff;
+}
+
+/* Outline button */
+
+.mbh-hero-link-outline {
+    color: #fff;
+    background: transparent;
+    border-color: #fff;
+}
+
+.mbh-hero-link-outline:hover {
+    color: #171717;
+    background: #fff;
+}
+
+/* ==========================================
+   TABLET: 768px - 991px
+========================================== */
+
+@media (max-width: 991px) {
+
+    .mbh-video-hero {
+        height: 550px;
+        min-height: 400px;
+    }
+
+    .mbh-hero-container {
+        padding: 40px 5%;
+    }
+
+    .mbh-hero-text {
+        max-width: 650px;
+    }
+
+    .mbh-hero-heading {
+        font-size: clamp(34px, 5.5vw, 50px);
+    }
+
+    .mbh-hero-description {
+        font-size: 16px;
+    }
+}
+
+/* ==========================================
+   MOBILE: 481px - 767px
+========================================== */
+
+@media (max-width: 767px) {
+
+    .mbh-video-hero {
+        height: 480px;
+        min-height: 0;
+    }
+
+    .mbh-hero-media {
+        object-fit: contain;
+        object-position: center center;
+    }
+
+  
+
+    .mbh-hero-container {
+        padding: 30px 22px;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+    }
+
+    .mbh-hero-text {
+        max-width: 100%;
+    }
+
+    .mbh-hero-eyebrow {
+        margin-bottom: 14px;
+        font-size: 11px;
+        letter-spacing: 2px;
+        line-height: 1.6;
+    }
+
+    .mbh-hero-heading {
+        margin-bottom: 18px;
+        font-size: clamp(28px, 6.5vw, 40px);
+        line-height: 1.22;
+    }
+
+    .mbh-hero-heading span {
+        display: block;
+    }
+
+    .mbh-hero-description {
+        max-width: 480px;
+        margin: 0 auto 24px;
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    .mbh-hero-actions {
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .mbh-hero-link {
+        min-height: 44px;
+        padding: 11px 18px;
+        font-size: 13px;
+    }
+}
+
+/* ==========================================
+   SMALL MOBILE: UP TO 480px
+========================================== */
+
+@media (max-width: 480px) {
+
+    .mbh-video-hero {
+        height: 420px;
+    }
+
+    .mbh-hero-container {
+        padding: 25px 16px;
+    }
+
+    .mbh-hero-heading {
+        font-size: 29px;
+        line-height: 1.25;
+    }
+
+    .mbh-hero-eyebrow {
+        font-size: 10px;
+        letter-spacing: 1.5px;
+    }
+
+    .mbh-hero-description {
+        font-size: 13px;
+        line-height: 1.65;
+    }
+
+    .mbh-hero-actions {
+        gap: 9px;
+    }
+
+    .mbh-hero-link {
+        min-height: 42px;
+        padding: 10px 14px;
+        font-size: 12px;
+    }
+}
+
+/* ==========================================
+   EXTRA SMALL MOBILE: UP TO 360px
+========================================== */
+
+@media (max-width: 360px) {
+
+    .mbh-video-hero {
+        height: 152px;
+    }
+
+    .mbh-hero-heading {
+        font-size: 25px;
+    }
+
+    .mbh-hero-description {
+        font-size: 12px;
+    }
+
+    .mbh-hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .mbh-hero-link {
+        width: 100%;
+    }
+}
+
+

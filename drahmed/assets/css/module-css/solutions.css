@@ -1,0 +1,214 @@
+
+/** solutions-section **/
+
+.solutions-section{
+  padding: 120px 0px;
+}
+
+.solutions-section .content-box{
+  position: relative;
+  display: block;
+}
+
+.solutions-section .progress-inner{
+  max-width: 550px;
+}
+
+.image_block_two .image-box{
+  position: relative;
+  display: block;
+  padding-bottom: 137px;
+  padding-left: 140px;
+}
+
+.image_block_two .image-box img{
+  width: 100%;
+  height: 451px;
+  border-radius: 20px;
+  transition: all 500ms ease;
+}
+
+.image_block_two .image-box .image-1{
+  position: relative;
+  display: block;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.image_block_two .image-box:hover .image-1 img{
+  transform: scale(1.1);
+}
+
+.image_block_two .image-box .image-2{
+  position: absolute;
+  left: -50px;
+  bottom: 0px;
+  background: #fff;
+  padding: 10px;
+  border-radius: 20px;
+  filter: drop-shadow(0px 2px 70px rgba(0, 0, 0, 0.1));
+}
+
+.image_block_two .image-box .icon-box{
+  position: absolute;
+  display: inline-block;
+  left: 65px;
+  top: 145px;
+  width: 150px;
+  height: 150px;
+  line-height: 150px;
+  font-size: 70px;
+  color: #fff;
+  text-align: center;
+  border-radius: 50%;
+  background: var(--theme-color);
+}
+
+
+
+
+/** RTL-CSS **/
+
+
+
+
+
+/** RESPONSIVE-CSS **/
+
+
+@media only screen and (max-width: 1200px){
+
+ .image_block_two .image-box .image-2{
+  left: 0px;
+ }
+
+}
+
+@media only screen and (max-width: 991px){
+
+  .solutions-section .content-box{
+    margin-bottom: 30px;
+  }
+
+}
+
+@media only screen and (max-width: 767px){
+
+  .solutions-section{
+    padding: 64px 0px 70px 0px;
+  }
+
+}
+
+@media only screen and (max-width: 599px){
+  .image_block_two .image-box{
+    padding: 0px;
+  }
+
+  .image_block_two .image-box .image-2{
+    position: relative;
+    margin-top: 30px;
+  }
+}
+
+@media only screen and (max-width: 499px){
+
+  
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* About page: specialist care */
+.solutions-section.solutions-refined {
+  padding: 100px 0;
+  overflow: hidden;
+  background: linear-gradient(120deg, #faf5f3 0%, #f5f1ee 55%, #f0e6e3 100%);
+}
+.solutions-refined > .auto-container > .row { align-items: center; row-gap: 48px; }
+.solutions-refined .content-box { padding-right: 34px; }
+.solutions-refined .sec-title { margin-bottom: 30px; }
+.solutions-refined .sec-title h2 { font-size: clamp(32px, 3.4vw, 48px); line-height: 1.2; letter-spacing: -1.4px; }
+.solutions-refined .sec-title h2 span { color: var(--theme-color); }
+.solutions-refined .solutions-intro { margin-top: 22px; max-width: 490px; line-height: 1.85; color: #625d61; }
+.solutions-refined .progress-inner { margin-bottom: 32px; }
+.solutions-refined .progress-box { padding: 18px 20px; margin-bottom: 12px; background: rgba(255,255,255,.85); border: 1px solid #e9ddda; border-radius: 12px; }
+.solutions-refined .progress-box p { padding-right: 48px; font-size: 15px; line-height: 24px; margin-bottom: 12px; }
+.solutions-refined .progress-box .bar { height: 6px; background: #eee3e0; }
+.solutions-refined .progress-box .bar-inner { height: 6px; background: linear-gradient(90deg, var(--theme-color), #bb8187); }
+.solutions-refined .progress-box .count-text { top: -36px; color: var(--theme-color); font-weight: 600; font-size: 14px; }
+.solutions-refined .theme-btn i { margin-left: 14px; font-size: 13px; }
+.solutions-refined .theme-btn:focus-visible { outline: 3px solid var(--title-color); outline-offset: 5px; }
+.solutions-refined .image_block_two .image-box { padding: 0 0 110px 80px; isolation: isolate; }
+.solutions-refined .image-box::before { content: ""; position: absolute; inset: 40px -25px 45px 40px; border: 1px solid #d7b9b6; border-radius: 160px 28px 28px 28px; z-index: -1; }
+.solutions-refined .image_block_two .image-box .image-1 { border-radius: 100px 20px 20px 20px; }
+.solutions-refined .image_block_two .image-box .image-1 img { display: block; height: 440px; object-fit: cover; border-radius: inherit; }
+.solutions-refined .image_block_two .image-box .image-2 { left: 0; bottom: 30px; width: 55%; padding: 7px; border-radius: 18px; filter: none; box-shadow: 0 16px 38px rgba(60,35,40,.14); }
+.solutions-refined .image_block_two .image-box .image-2 img { display: block; height: 255px; object-fit: cover; border-radius: 12px; }
+.solutions-refined .solutions-care-note { position: absolute; right: 0; bottom: 0; display: flex; align-items: center; gap: 13px; padding: 18px 22px; background: #fff; border-radius: 14px; box-shadow: 0 10px 32px rgba(60,35,40,.1); }
+.solutions-refined .solutions-care-note > i { display: grid; place-items: center; flex: 0 0 44px; height: 44px; background: #f6eeec; color: var(--theme-color); border-radius: 50%; font-size: 22px; }
+.solutions-refined .solutions-care-note strong { display: block; color: var(--title-color); font-size: 15px; }
+.solutions-refined .solutions-care-note span { display: block; color: #625d61; font-size: 12px; }
+@media (max-width: 991px) {
+  .solutions-refined .content-box { padding-right: 0; margin-bottom: 0; }
+  .solutions-refined .progress-inner, .solutions-refined .solutions-intro { max-width: none; }
+  .solutions-refined .image_block_two { max-width: 570px; margin: 0 auto; }
+}
+@media (max-width: 599px) {
+  .solutions-section.solutions-refined { padding: 64px 0; }
+  .solutions-refined .sec-title h2 { letter-spacing: -.8px; }
+  .solutions-refined .progress-box { padding: 16px; }
+  .solutions-refined .progress-box p { font-size: 14px; }
+  .solutions-refined .image_block_two .image-box { padding: 0 0 108px 40px; }
+  .solutions-refined .image_block_two .image-box .image-1 img { height: 330px; }
+  .solutions-refined .image_block_two .image-box .image-2 { position: absolute; margin-top: 0; bottom: 70px; width: 54%; }
+  .solutions-refined .image_block_two .image-box .image-2 img { height: 180px; }
+  .solutions-refined .solutions-care-note { padding: 12px 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .solutions-refined .image_block_two .image-box img,
+  .solutions-refined .progress-box .bar-inner { transition: none; }
+  .solutions-refined .image_block_two .image-box:hover .image-1 img { transform: none; }
+}
