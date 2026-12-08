@@ -1,0 +1,73 @@
+Options -MultiViews
+DirectoryIndex index.php
+
+RewriteEngine On
+RewriteBase /prajit/
+
+# =========================================================
+# 1. HOME
+# index.php -> /gutanliver/
+# =========================================================
+
+RewriteCond %{THE_REQUEST} \s/+prajit/index\.php(?:[?\s]) [NC]
+RewriteRule ^index\.php$ /prajit/ [R=301,L,NE]
+
+
+# =========================================================
+# 2. OLD BLOG URL -> CLEAN BLOG URL
+# blog-detail.php?blog_url=abc -> /prajit/blog/abc
+# =========================================================
+
+RewriteCond %{THE_REQUEST} \s/+prajit/blog-detail\.php\?blog_url=([^&\s]+) [NC]
+RewriteRule ^blog-detail\.php$ /prajit/blog/%1? [R=301,L,NE]
+
+
+# =========================================================
+# 3. OLD SERVICE URL -> CLEAN SERVICE URL
+# service-detail.php?service_url=abc -> /prajit/service/abc
+# =========================================================
+
+RewriteCond %{THE_REQUEST} \s/+prajit/service-detail\.php\?url=([^&\s]+) [NC]
+RewriteRule ^service-detail\.php$ /prajit/service/%1? [R=301,L,NE]
+
+
+# =========================================================
+# 4. REMOVE .php FROM NORMAL PAGES
+# about.php -> /gutanliver/about
+# =========================================================
+
+RewriteCond %{THE_REQUEST} \s/+prajit/(.+?)\.php(?:[?\s]) [NC]
+RewriteRule ^(.+)\.php$ /prajit/$1 [R=301,L,NE]
+
+
+# =========================================================
+# 5. CLEAN BLOG URL -> INTERNAL PHP
+# =========================================================
+
+RewriteRule ^blog/([^/]+)/?$ blog-detail.php?blog_url=$1 [L,QSA]
+
+
+# =========================================================
+# 6. CLEAN SERVICE URL -> INTERNAL PHP
+# =========================================================
+
+RewriteRule ^service/([^/]+)/?$ service-detail.php?url=$1 [L,QSA]
+
+
+# =========================================================
+# 7. CONTACT PAGE
+# /contact -> contact.php
+# =========================================================
+
+RewriteRule ^contact/?$ contact.php [L,QSA]
+
+
+# =========================================================
+# 8. NORMAL CLEAN URL -> PHP FILE
+# /about -> about.php
+# =========================================================
+
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME}.php -f
+RewriteRule ^(.+?)/?$ $1.php [L,QSA]
