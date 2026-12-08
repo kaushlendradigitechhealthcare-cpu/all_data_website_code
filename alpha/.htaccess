@@ -1,0 +1,20 @@
+RewriteEngine On
+
+# Remove service-detail.php?url=xxx from old URLs
+RewriteCond %{THE_REQUEST} \s/+development/alpha/service-details\.php\?url=([^&\s]+) [NC]
+RewriteRule ^service-detail\.php$ /development/alpha/service/%1? [R=301,L]
+
+# Clean service URL
+RewriteRule ^service/([^/]+)/?$ service-details.php?url=$1 [L,QSA]
+
+
+# ==========================================
+# BLOG
+# ==========================================
+
+# Old blog URL -> new clean URL
+RewriteCond %{THE_REQUEST} \s/+development/alpha/blog-details\.php\?url=([^&\s]+) [NC]
+RewriteRule ^blog-details\.php$ /development/alpha/blog/%1? [R=301,L]
+
+# New blog URL -> PHP file
+RewriteRule ^blog/([^/]+)/?$ blog-details.php?url=$1 [L,QSA]
